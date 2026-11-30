@@ -2,6 +2,8 @@ import { levels } from "../data/levels";
 import { focusElement } from "../lib/focus";
 import type { Clue, Level } from "../data/levels";
 import HighlightedText from "./HighlightedText";
+import NetflixSenderLogo from "./NetflixSenderLogo";
+import SenderVerification from "./SenderVerification";
 import MessageBody from "./MessageBody";
 
 type MessageProps = {
@@ -38,11 +40,23 @@ export default function Message({ level, levelIndex, clues, score, answered }: M
           <HighlightedText value={level.subject} clues={clues} area="subject" />
         </h2>
         <div className="sender-row">
-          <span className="sender-avatar" aria-hidden="true">
-            {level.sender.slice(0, 1).toUpperCase()}
+          <span
+            className={`sender-avatar ${level.senderVerification ? "sender-avatar-verified" : ""}`}
+            aria-hidden={level.senderVerification ? undefined : true}
+          >
+            {level.senderVerification ? (
+              <NetflixSenderLogo />
+            ) : (
+              level.sender.slice(0, 1).toUpperCase()
+            )}
           </span>
           <div className="sender-details">
-            <strong>{level.sender}</strong>
+            <div className="sender-name-line">
+              <strong>{level.sender}</strong>
+              {level.senderVerification && (
+                <SenderVerification verification={level.senderVerification} />
+              )}
+            </div>
             <span className="sender-address">
               <HighlightedText value={level.senderEmail} clues={clues} area="sender" />
             </span>

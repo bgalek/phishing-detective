@@ -34,6 +34,8 @@ The state machine controls playing → feedback → results. Feedback advances a
 
 The game starts immediately without a profile or onboarding. Correct answers play a rising chime; incorrect answers play a soft descending tone. The header sound control remembers the player’s preference locally. Desktop headers and game content share one width; portrait tablets use a horizontal inbox strip to preserve reading space.
 
-Each playthrough shuffles all 17 scenarios, including OAuth consent phishing and messages that impersonate game controls. The order is saved with progress. Hover, focus, or tap links to preview destinations; Escape dismisses previews. K classifies as phishing, L as legitimate when focus is in the message pane. Arrow keys move between decision buttons.
+Each playthrough shuffles all 18 scenarios, including OAuth consent phishing and messages that impersonate game controls. The order is saved with progress. Hover, focus, or tap links to preview destinations; Escape dismisses previews. K classifies as phishing, L as legitimate when focus is in the message pane. Arrow keys move between decision buttons.
 
 After five minutes without activity, a native confirmation dialog gives the player 30 seconds to keep playing. Otherwise the game starts over; background suspension uses absolute deadlines. The results logo also starts a new game.
+
+Branded examples include DHL, Amazon, Apple, Twilio, Google Calendar, PayPal, Microsoft, Slack, T-Mobile, Salesforce, Adobe Acrobat, and Netflix. Netflix’s sender metadata models mail-provider BIMI verification; it is a training simulation, not a live email-authentication check. A copied logo inside a message is not a verified sender badge.

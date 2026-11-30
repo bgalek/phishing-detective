@@ -1,0 +1,805 @@
+/* Each imitation follows its own sender's visual language, including genuine messages. */
+.brand-dhl,
+.brand-twilio,
+.brand-microsoft,
+.brand-calendar,
+.brand-slack,
+.brand-adobe,
+.brand-apple {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.2;
+}
+.brand-dhl {
+  gap: 7px;
+  color: #d40511;
+}
+.brand-dhl strong {
+  font:
+    italic 900 47px/1 Arial,
+    sans-serif;
+  letter-spacing: -4px;
+}
+.brand-dhl i {
+  inline-size: 25px;
+  block-size: 15px;
+  background: repeating-linear-gradient(to bottom, currentColor 0 3px, transparent 3px 6px);
+}
+.brand-amazon {
+  position: relative;
+  display: inline-block;
+  padding-block-end: 10px;
+  font:
+    750 30px/1 Arial,
+    sans-serif;
+  letter-spacing: -1.5px;
+}
+.brand-amazon svg {
+  position: absolute;
+  inset: auto auto -2px 17px;
+  inline-size: 96px;
+  block-size: 23px;
+}
+.brand-apple {
+  color: #1d1d1f;
+  font-size: 19px;
+  font-weight: 600;
+}
+.brand-apple svg {
+  inline-size: 23px;
+  block-size: 28px;
+}
+.brand-twilio {
+  color: #d91b38;
+  font:
+    750 31px/1 Arial,
+    sans-serif;
+  letter-spacing: -1.4px;
+}
+.brand-twilio svg {
+  inline-size: 34px;
+  block-size: 34px;
+}
+.brand-microsoft {
+  color: #666;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+.brand-microsoft svg {
+  inline-size: 25px;
+  block-size: 25px;
+}
+.brand-calendar {
+  color: #5f6368;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+}
+.brand-calendar svg {
+  inline-size: 39px;
+  block-size: 39px;
+}
+.brand-workday {
+  position: relative;
+  display: inline-block;
+  padding-block-start: 19px;
+  color: #005a9c;
+  font:
+    600 32px/1 Arial,
+    sans-serif;
+  letter-spacing: -1px;
+}
+.brand-workday svg {
+  position: absolute;
+  inset: 0 10% auto;
+  inline-size: 80%;
+  block-size: 25px;
+}
+.brand-slack {
+  color: #1d1c1d;
+  font:
+    750 35px/1 Arial,
+    sans-serif;
+  letter-spacing: -1.5px;
+}
+.brand-slack svg {
+  inline-size: 34px;
+  block-size: 34px;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.brand-tmobile {
+  color: inherit;
+  font:
+    700 29px/1.1 Georgia,
+    serif;
+  letter-spacing: -1px;
+}
+.brand-tmobile > span {
+  padding-inline: 2px;
+}
+.brand-salesforce {
+  display: inline-block;
+}
+.brand-salesforce svg {
+  display: block;
+  inline-size: 112px;
+  block-size: 76px;
+}
+.brand-adobe {
+  color: #d9251c;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.brand-adobe svg {
+  inline-size: 32px;
+  block-size: 32px;
+}
+.brand-netflix {
+  color: #e50914;
+  font:
+    900 34px/1 Arial,
+    sans-serif;
+  letter-spacing: -1.8px;
+}
+
+.parcel-email {
+  inline-size: min(100%, 660px);
+  margin-inline: auto;
+  border: 1px solid #e2e2e2;
+  color: #333;
+  background: #fff;
+  font:
+    14px/1.6 Arial,
+    sans-serif;
+}
+.parcel-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 30px;
+  color: #d40511;
+  background: #ffcc00;
+}
+.parcel-masthead > span:last-child {
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 700;
+}
+.parcel-content {
+  padding: 30px;
+}
+.parcel-tracking {
+  margin-block-end: 12px;
+  color: #666;
+  font-size: 12px;
+}
+.parcel-content h3 {
+  color: #d40511;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: wrap;
+}
+.parcel-content .email-facts {
+  margin-block: 24px;
+  border-inline-start: 4px solid #ffcc00;
+  border-radius: 0;
+  background: #f5f5f5;
+}
+.parcel-content .mail-link {
+  display: inline-block;
+  min-block-size: 46px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: #d40511;
+  font-weight: 700;
+  text-align: center;
+}
+.parcel-content .mail-link:hover {
+  background: #aa0410;
+}
+.parcel-footer {
+  padding: 20px 30px;
+  border-block-start: 5px solid #ffcc00;
+  background: #f2f2f2;
+  color: #666;
+  font-size: 11px;
+}
+.parcel-footer p:first-child {
+  margin-block-end: 12px;
+  white-space: pre-line;
+  font-weight: 600;
+}
+
+.order-email {
+  overflow: hidden;
+  border: 1px solid #e2e5e8;
+  border-radius: 4px;
+  color: #222;
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+.order-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 28px;
+  background: #232f3e;
+  color: #fff;
+}
+.order-masthead > span:last-child {
+  font-size: 12px;
+}
+.order-content {
+  padding: 28px;
+}
+.order-heading {
+  margin-block-end: 12px;
+  color: #222;
+  font-size: 27px;
+  line-height: 1.2;
+  text-wrap: wrap;
+}
+.order-arrival {
+  color: #007185;
+  font-size: 16px;
+  font-weight: 600;
+}
+.order-shipping-progress {
+  display: flex;
+  align-items: center;
+  margin-block: 20px 28px;
+}
+.order-shipping-progress i {
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: #008577;
+}
+.order-shipping-progress span {
+  flex: 1;
+  block-size: 3px;
+  background: #008577;
+}
+.order-shipping-progress i:last-child {
+  background: #fff;
+  outline: 2px solid #008577;
+  outline-offset: -2px;
+}
+.order-email .email-copy {
+  font-size: 14px;
+}
+.order-email-amazon .mail-link {
+  display: inline-block;
+  min-block-size: 44px;
+  padding: 10px 24px;
+  border: 1px solid #f0c000;
+  border-radius: 24px;
+  color: #0f1111;
+  background: #ffd814;
+  font-size: 14px;
+  text-align: center;
+}
+.order-email-amazon .mail-link:hover {
+  background: #f7ca00;
+}
+.order-email .order-summary {
+  padding: 20px;
+  border-radius: 4px;
+  background: #fff;
+}
+.order-email .order-summary h4 {
+  font-size: 15px;
+}
+.order-email-footer {
+  padding: 20px 28px;
+  border-block-start: 1px solid #e1e4e8;
+  color: #66717c;
+  background: #f7f8f8;
+  font-size: 11px;
+  white-space: pre-line;
+}
+.order-email-apple {
+  border: 0;
+  background: #fbfbfd;
+}
+.order-email-apple .order-masthead {
+  color: #6e6e73;
+  background: #f5f5f7;
+  border-block-end: 1px solid #d2d2d7;
+}
+.order-email-apple .order-content {
+  padding: 32px;
+}
+.order-email-apple .order-arrival {
+  color: #515154;
+  font-weight: 400;
+}
+.order-email-apple .order-shipping-progress {
+  display: none;
+}
+.order-email-apple .order-heading {
+  font-size: 32px;
+  letter-spacing: -0.8px;
+}
+.order-email-apple .email-copy {
+  margin-block-start: 24px;
+}
+.order-email-apple .mail-link {
+  display: inline-block;
+  min-block-size: 44px;
+  padding: 11px 22px;
+  border: 0;
+  border-radius: 24px;
+  color: #fff;
+  background: #0071e3;
+  text-align: center;
+}
+.order-email-apple .mail-link:hover {
+  background: #0062c5;
+}
+
+.email-notice.email-voicemail {
+  padding: 0;
+  border: 1px solid #dce0e5;
+  border-radius: 4px;
+  --email-accent: #c91f38;
+}
+.email-voicemail .email-notice-header {
+  margin: 0;
+  padding: 28px;
+  border-block-end: 1px solid #e5e7eb;
+  background: #f4f5f7;
+}
+.email-voicemail .email-notice-header h3 {
+  font-size: 24px;
+}
+.email-voicemail .email-facts {
+  background: #fff;
+}
+.email-voicemail .voice-waveform {
+  margin: 24px 28px;
+  color: #b42339;
+  background: #f9f0f1;
+  border: 1px solid #f0d9de;
+}
+.email-voicemail .voice-waveform i {
+  background: #c66273;
+}
+.email-voicemail > .email-copy {
+  padding-inline: 28px;
+  font-size: 14px;
+}
+.email-voicemail .message-signoff {
+  margin: 24px 28px 0;
+  padding-block: 20px;
+}
+.email-notice.email-support {
+  --email-accent: #0067b8;
+  padding: 32px;
+  border: 1px solid #d1d1d1;
+  border-radius: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+.email-support .email-notice-header h3 {
+  font-size: 25px;
+  font-weight: 600;
+}
+.email-support .email-copy {
+  font-size: 14px;
+}
+.email-support .message-signoff {
+  color: #666;
+  border-block-start: 0;
+}
+
+.email-notice.email-calendar {
+  --email-accent: #1a73e8;
+  padding: 28px;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+}
+.email-calendar .email-brand {
+  margin-block-end: 28px;
+}
+.email-calendar .email-notice-header h3 {
+  color: #202124;
+  font-size: 29px;
+  font-weight: 400;
+}
+.email-calendar .email-notice-header > p {
+  color: #188038;
+  font-size: 12px;
+}
+.email-calendar .email-facts {
+  border-radius: 0;
+  border-inline-start: 4px solid #4285f4;
+  background: #f8faff;
+}
+.email-calendar .email-facts dt {
+  color: #5f6368;
+}
+.email-calendar .email-facts dd {
+  color: #202124;
+  font-size: 14px;
+  font-weight: 400;
+}
+.email-calendar .email-copy {
+  font-size: 14px;
+}
+.email-calendar .mail-link {
+  border-radius: 24px;
+}
+.email-calendar .message-signoff {
+  color: #5f6368;
+}
+
+.email-notice.email-security {
+  padding: 36px;
+  border: 0;
+  border-radius: 0;
+  color: #111;
+  background: #f3f6fa;
+}
+.email-security .email-notice-header {
+  text-align: center;
+}
+.email-security .email-brand {
+  margin-block-end: 26px;
+}
+.email-security .email-notice-header h3 {
+  max-inline-size: 16ch;
+  margin-inline: auto;
+  color: #111;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.email-security .email-notice-header > p {
+  margin-block-start: 16px;
+}
+.email-security .email-facts {
+  padding: 24px;
+  border-radius: 18px;
+  background: #fff;
+  text-align: start;
+}
+.email-security .email-copy {
+  font-size: 14px;
+}
+.email-security .message-signoff {
+  border-color: #d9e1eb;
+  color: #677181;
+  text-align: center;
+}
+
+.email-notice.email-recruitment {
+  --email-accent: #005a9c;
+  padding: 32px;
+  border: 1px solid #dfe3e8;
+  border-block-start: 5px solid #f6a623;
+  border-radius: 0;
+}
+.email-recruitment .email-notice-header h3 {
+  margin-block-start: 8px;
+  color: #233c55;
+  font-size: 25px;
+}
+.email-recruitment .email-facts {
+  border-radius: 0;
+  background: #f5f7fa;
+}
+.email-recruitment .email-copy {
+  font-size: 14px;
+}
+.email-recruitment .mail-link {
+  border-radius: 22px;
+  padding-inline: 24px;
+}
+.email-notice.email-chat {
+  --email-accent: #611f69;
+  padding: 32px;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+}
+.email-chat .email-brand {
+  display: block;
+  margin-block-end: 30px;
+  text-align: center;
+}
+.email-chat .email-notice-header h3 {
+  color: #1d1c1d;
+  font-size: 24px;
+}
+.email-chat .email-notice-header > p {
+  color: #616061;
+}
+.email-chat .email-facts {
+  padding: 0;
+  background: #fff;
+}
+.email-chat .email-copy {
+  padding: 20px;
+  border-inline-start: 4px solid #36c5f0;
+  background: #f8f8f8;
+  color: #1d1c1d;
+  font-size: 14px;
+}
+.email-chat .mail-link {
+  padding: 12px 20px;
+}
+.email-chat .message-signoff {
+  color: #616061;
+  text-align: center;
+}
+.email-notice.email-invoice {
+  --email-accent: #e20074;
+  padding: 28px;
+  border: 1px solid #dedede;
+  border-radius: 0;
+}
+.email-invoice .email-brand {
+  display: block;
+  margin: -28px -28px 28px;
+  padding: 22px 28px;
+  color: #fff;
+  background: #e20074;
+}
+.email-invoice .email-notice-header h3 {
+  color: #262626;
+  font-size: 27px;
+}
+.email-invoice .email-facts {
+  border-radius: 0;
+  border-block-start: 3px solid #e20074;
+  background: #faf5f8;
+}
+.email-invoice .email-copy {
+  font-size: 14px;
+}
+
+.email-notice.email-workspace {
+  --email-accent: #0176d3;
+  padding: 28px;
+  border: 1px solid #d8e6ee;
+  border-block-start: 5px solid #00a1e0;
+  border-radius: 4px;
+  background: #f8fcff;
+}
+.email-workspace .email-brand {
+  margin-block-end: 18px;
+}
+.email-workspace .email-notice-header h3 {
+  color: #032d60;
+  font-size: 26px;
+}
+.email-workspace .email-copy {
+  font-size: 14px;
+}
+.email-workspace .embedded-sign-in {
+  border-radius: 4px;
+  background: #e5eef4;
+}
+.email-workspace .mock-browser-window {
+  border-radius: 5px;
+  border-color: #bacbd5;
+}
+.email-workspace .mock-sign-in {
+  gap: 12px;
+  padding: 24px;
+}
+.mock-sign-in .brand-salesforce svg {
+  inline-size: 96px;
+  block-size: 66px;
+}
+.mock-sign-in strong {
+  color: #16325c;
+}
+.mock-field-label {
+  inline-size: 100%;
+  color: #444;
+  text-align: start;
+}
+.mock-login-field {
+  inline-size: 100%;
+  padding: 10px;
+  border: 1px solid #c9c9c9;
+  border-radius: 4px;
+  color: #747474;
+  text-align: start;
+  background: #fff;
+}
+.mock-sign-in .mail-link-container {
+  inline-size: 100%;
+}
+.mock-sign-in .mock-sign-in-action {
+  display: block;
+  inline-size: 100%;
+  padding: 11px;
+  border-radius: 4px;
+  background: #0070d2;
+  color: #fff;
+}
+
+.email-notice.email-consent {
+  --email-accent: #c6261b;
+  padding: 28px;
+  border: 1px solid #ddd;
+  border-radius: 0;
+}
+.email-consent .email-notice-header h3 {
+  color: #242424;
+  font-size: 25px;
+}
+.email-consent .email-copy {
+  font-size: 14px;
+}
+.consent-permissions {
+  margin-block-end: 24px;
+  padding: 24px;
+  border: 1px solid #d2d2d2;
+  color: #323130;
+  background: #fff;
+}
+.consent-permissions h4 {
+  margin-block: 18px 8px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+.consent-permissions > p {
+  color: #73550e;
+  font-size: 12px;
+}
+.consent-permissions .email-facts {
+  grid-template-columns: 1fr;
+  padding: 0;
+  background: #fff;
+}
+.consent-permissions .email-facts > div {
+  padding-block: 12px;
+  border-block-end: 1px solid #eee;
+}
+.consent-permissions .email-facts dt {
+  color: #323130;
+  font-size: 13px;
+  font-weight: 600;
+}
+.consent-permissions .email-facts dd {
+  color: #605e5c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.email-notice.email-subscription {
+  --email-accent: #e50914;
+  padding: 32px;
+  border: 0;
+  border-radius: 0;
+  color: #221f1f;
+}
+.email-subscription .email-brand {
+  margin-block-end: 28px;
+}
+.email-subscription .email-notice-header h3 {
+  color: #221f1f;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.8px;
+}
+.email-subscription .email-notice-header > p {
+  margin-block-start: 14px;
+  color: #4d4d4d;
+  font-size: 15px;
+}
+.email-subscription .email-facts {
+  border-block: 1px solid #ddd;
+  border-radius: 0;
+  background: #fff;
+}
+.email-subscription .email-copy {
+  font-size: 14px;
+}
+.email-subscription .mail-link-container {
+  display: block;
+}
+.email-subscription .mail-link {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 46px;
+  padding: 12px 22px;
+  border-radius: 4px;
+  background: #d90812;
+  font-size: 15px;
+}
+.email-subscription .message-signoff {
+  color: #737373;
+  border: 0;
+}
+.sender-avatar-verified {
+  padding: 0;
+  background: #111;
+}
+.sender-avatar-verified > svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.sender-name-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.sender-verification {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 28px;
+  padding: 2px 0;
+  border: 0;
+  color: #1765c1;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+}
+.sender-verification svg {
+  inline-size: 17px;
+  block-size: 17px;
+}
+
+@container mail (width < 28rem) {
+  .parcel-masthead {
+    padding: 20px;
+  }
+  .parcel-content,
+  .order-content,
+  .order-email-apple .order-content {
+    padding: 22px;
+  }
+  .parcel-content h3,
+  .order-heading,
+  .order-email-apple .order-heading {
+    font-size: 25px;
+  }
+  .parcel-content .email-facts,
+  .email-subscription .email-facts {
+    grid-template-columns: 1fr;
+  }
+  .email-notice.email-support,
+  .email-notice.email-recruitment,
+  .email-notice.email-chat,
+  .email-notice.email-security,
+  .email-notice.email-subscription {
+    padding: 22px;
+  }
+  .email-voicemail .voice-waveform {
+    margin-inline: 18px;
+    gap: 3px;
+  }
+  .email-voicemail .email-notice-header,
+  .email-voicemail > .email-copy {
+    padding-inline: 20px;
+  }
+  .email-chat .email-copy,
+  .consent-permissions {
+    padding: 16px;
+  }
+  .brand-calendar {
+    font-size: 19px;
+  }
+}
+@media (pointer: coarse) {
+  .sender-verification {
+    min-block-size: 44px;
+  }
+}

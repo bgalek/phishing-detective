@@ -3,7 +3,7 @@ import { levels } from "./levels";
 
 describe("level data", function () {
   it("includes all difficulty categories and an embedded browser-window scenario", function hasVariety() {
-    expect(levels).toHaveLength(17);
+    expect(levels).toHaveLength(18);
     expect(
       new Set(
         levels.map(function difficulty(level) {
@@ -118,5 +118,19 @@ describe("level data", function () {
         }
       }
     }
+  });
+  it("models BIMI in sender metadata paired with the authenticated domain", function verifiedSender() {
+    const verified = levels.filter(function hasVerification(level) {
+      return Boolean(level.senderVerification);
+    });
+    expect(verified).toHaveLength(1);
+    for (const level of verified) {
+      const { domain } = level.senderVerification!;
+      const senderDomain = level.senderEmail.split("@")[1];
+      expect(senderDomain === domain || senderDomain.endsWith(`.${domain}`)).toBe(true);
+      expect(level.isPhishing).toBe(false);
+      expect(level.explanation).toContain("BIMI does not guarantee every message is safe");
+    }
+    expect(verified[0].senderVerification).toMatchObject({ method: "BIMI", domain: "netflix.com" });
   });
 });

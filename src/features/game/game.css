@@ -258,11 +258,7 @@ a:focus-visible,
 .pane-heading h2 {
   font-size: 18px;
 }
-.pane-heading p {
-  margin-block-start: 5px;
-  color: var(--muted);
-  font-size: 12px;
-}
+
 .inbox-list {
   min-block-size: 0;
   margin: 0;
@@ -1183,19 +1179,46 @@ kbd {
 }
 .email-game {
   --email-accent: var(--good);
+  max-inline-size: 520px;
+  padding: 28px;
+  border: 1px solid #e4c4c0;
+  border-radius: 10px;
+  color: #39483e;
+  background: #fff9f8;
   font-family: inherit;
-  background: #f5f7f5;
 }
-.email-game .email-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
+.email-game .email-notice-header {
+  position: relative;
+  margin-block-end: 20px;
+  padding-inline-start: 52px;
 }
-.email-game .email-brand svg {
-  inline-size: 32px;
-  block-size: 32px;
-  color: var(--good);
+.email-error-mark {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px solid #e7b3aa;
+  border-radius: 50%;
+  color: #a13c32;
+  background: #fbe9e5;
+  font-size: 23px;
+  font-weight: 700;
+}
+.email-game .email-notice-header h3 {
+  color: #70352e;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.email-game .email-notice-header > p {
+  margin-block-start: 6px;
+  color: #805e57;
+}
+.email-game .email-copy {
+  gap: 16px;
+  font-size: 14px;
 }
 .email-game .mail-link {
   display: inline-flex;
@@ -1437,11 +1460,7 @@ kbd {
   .pane-heading h2 {
     font-size: 15px;
   }
-  .pane-heading p {
-    max-inline-size: 10ch;
-    font-size: 10px;
-    line-height: 1.4;
-  }
+
   .inbox-list {
     display: flex;
     flex: 1;
@@ -1511,9 +1530,7 @@ kbd {
     flex-basis: 72px;
     padding: 10px;
   }
-  .pane-heading p {
-    display: none;
-  }
+
   .inbox-row {
     flex-basis: 170px;
     min-block-size: 64px;

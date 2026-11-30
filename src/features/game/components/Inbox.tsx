@@ -8,10 +8,7 @@ export default function Inbox({ context }: InboxProps) {
   return (
     <aside className="inbox-pane">
       <div className="pane-heading">
-        <div>
-          <h2>Inbox</h2>
-          <p>{levels.length} messages in this exercise</p>
-        </div>
+        <h2>Inbox</h2>
       </div>
       <ol className="inbox-list">
         {context.levelOrder.map(function renderMessage(levelId, index) {

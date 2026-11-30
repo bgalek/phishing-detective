@@ -124,9 +124,9 @@
   {
     "id": "delivery-fee",
     "difficulty": "Read closely",
-    "sender": "Parcel Delivery",
-    "senderEmail": "delivery@parcel-status.net",
-    "subject": "Action needed for delivery PD-482716",
+    "sender": "DHL Express",
+    "senderEmail": "delivery@dhl-shipment-status.com",
+    "subject": "DHL Express: delivery on hold — 7391846205",
     "receivedAt": "Today, 10:18 AM",
     "body": [
       "Hello,",
@@ -135,11 +135,11 @@
       "{{link:0}}",
       "Unconfirmed shipments will be returned to the sender after 48 hours."
     ],
-    "signature": "Parcel Delivery · Customer notifications",
+    "signature": "DHL Express\nExcellence. Simply delivered.",
     "links": [
       {
-        "label": "Arrange redelivery",
-        "url": "https://q8r4-parcel.top/track/PD-482716"
+        "label": "Schedule redelivery",
+        "url": "https://dhl.q8r4-parcel.top/delivery/7391846205"
       }
     ],
     "clues": [
@@ -155,12 +155,12 @@
       },
       {
         "area": "link",
-        "note": "Verify this unfamiliar tracking domain through your retailer’s existing order page.",
+        "note": "The hostname ends in q8r4-parcel.top. A DHL prefix does not make it a DHL website.",
         "index": 0
       }
     ],
     "isPhishing": true,
-    "explanation": "Expecting a parcel makes this convincing, but the message introduces an unfamiliar tracking site and a fee to fix an address. Use the tracking route from your original order confirmation to verify the problem before sharing an address or card details.",
+    "explanation": "The yellow branding and shipment number imitate DHL Express. The redelivery button actually leads to q8r4-parcel.top, not dhl.com. The small fee and deadline are designed to collect card details before you check. Track the shipment through the DHL app or a known DHL address.",
     "takeawayTitle": "Check delivery alerts in the official app",
     "signals": [
       "The message introduces a tracking site you have not used for this order.",
@@ -169,17 +169,17 @@
     ],
     "presentation": {
       "kind": "parcel",
-      "brand": "Parcel Delivery",
-      "heading": "We couldn’t complete your delivery",
-      "detail": "Shipment PD-482716",
+      "brand": "DHL Express",
+      "heading": "We couldn’t deliver your shipment",
+      "detail": "Waybill number: 7391846205",
       "facts": [
         {
-          "label": "Status",
-          "value": "Address confirmation required"
+          "label": "Shipment status",
+          "value": "On hold — address incomplete"
         },
         {
-          "label": "Redelivery fee",
-          "value": "€1.95"
+          "label": "Next step",
+          "value": "Schedule a new delivery"
         }
       ]
     }
@@ -230,8 +230,8 @@
   {
     "id": "voice-message",
     "difficulty": "Close inspection",
-    "sender": "Northstar Voice",
-    "senderEmail": "voicemail@northstar-it.com",
+    "sender": "Twilio",
+    "senderEmail": "voicemail@twilio-notifications.com",
     "subject": "New voicemail from +44 20 7946 0281",
     "receivedAt": "Monday, 2:37 PM",
     "body": [
@@ -239,18 +239,18 @@
       "{{link:0}}",
       "Your voice mailbox will be disabled tonight unless you verify access to this recording."
     ],
-    "signature": "Northstar Unified Communications",
+    "signature": "Twilio Inc. · Programmable Voice",
     "links": [
       {
         "label": "Listen to voicemail · 00:38",
-        "url": "https://voice.northstar.io.account-session.net/recording/8021"
+        "url": "https://console.twilio.com.account-session.net/recording/8021"
       }
     ],
     "clues": [
       {
         "area": "sender",
-        "note": "northstar-it.com is a different domain from northstar.io.",
-        "text": "voicemail@northstar-it.com"
+        "note": "twilio-notifications.com is a different domain from twilio.com.",
+        "text": "voicemail@twilio-notifications.com"
       },
       {
         "area": "body",
@@ -264,18 +264,18 @@
       }
     ],
     "isPhishing": true,
-    "explanation": "The missed-call details make the notification plausible. However, voice.northstar.io.account-session.net is under account-session.net, not northstar.io. The unrelated sender domain and threat of disabling voicemail add reasons to verify through your normal workspace.",
+    "explanation": "The missed-call details make the notification plausible. However, console.twilio.com.account-session.net is under account-session.net, not twilio.com. The unrelated sender domain and threat of disabling voicemail add reasons to verify through your normal workspace.",
     "takeawayTitle": "Read a URL from right to left",
     "signals": [
-      "The sender’s domain is northstar-it.com rather than northstar.io.",
+      "The sender’s domain is twilio-notifications.com rather than twilio.com.",
       "The destination’s registered domain is account-session.net.",
       "The access threat is unrelated to simply listening to a voicemail."
     ],
     "presentation": {
       "kind": "voicemail",
-      "brand": "Northstar Voice",
+      "brand": "Twilio",
       "heading": "You have a new voicemail",
-      "detail": "Received today at 14:32",
+      "detail": "Twilio Voice · Call notification",
       "facts": [
         {
           "label": "Caller",
@@ -291,8 +291,8 @@
   {
     "id": "unexpected-sign-in-approvals",
     "difficulty": "Close inspection",
-    "sender": "Northstar IT Support",
-    "senderEmail": "support@northstar-auth.net",
+    "sender": "Microsoft account team",
+    "senderEmail": "account-security@accountprotection-microsoft.com",
     "subject": "Ticket IT-2048: authentication prompts",
     "receivedAt": "Today, 10:27 AM",
     "body": [
@@ -301,13 +301,13 @@
       "Approve the next request to stop the notifications, then reply with the number shown in your authenticator. This will let us clear the session from the queue.",
       "Please complete this step within ten minutes so we can close your ticket."
     ],
-    "signature": "Daniel Brooks\nIdentity Support · Northstar IT",
+    "signature": "Microsoft account team\nMicrosoft Corporation",
     "links": [],
     "clues": [
       {
         "area": "sender",
-        "note": "The support address uses northstar-auth.net, not your company’s domain.",
-        "text": "support@northstar-auth.net"
+        "note": "accountprotection-microsoft.com is a lookalike, not Microsoft’s accountprotection.microsoft.com.",
+        "text": "account-security@accountprotection-microsoft.com"
       },
       {
         "area": "body",
@@ -326,13 +326,13 @@
     "signals": [
       "You did not initiate the sign-in requests.",
       "The email asks you to approve a request and share an authentication number.",
-      "The support domain does not match northstar.io."
+      "The sending domain imitates Microsoft’s account-protection service."
     ],
     "presentation": {
-      "kind": "security",
-      "brand": "Northstar IT",
-      "heading": "We’re resolving your sign-in notifications",
-      "detail": "Support ticket IT-2048"
+      "kind": "support",
+      "brand": "Microsoft",
+      "heading": "Confirm your recent sign-in",
+      "detail": "Account security case IT-2048"
     }
   },
   {
@@ -351,7 +351,7 @@
     "signature": "Jordan Lee\nOperations · Northstar",
     "links": [
       {
-        "label": "View updated event",
+        "label": "View on Google Calendar",
         "url": "https://calendar.google.com/calendar/u/0/r/eventedit/northstar-planning"
       }
     ],
@@ -367,7 +367,7 @@
       "kind": "calendar",
       "brand": "Google Calendar",
       "heading": "Planning session",
-      "detail": "Updated invitation from Jordan Lee",
+      "detail": "Updated invitation · Location changed",
       "facts": [
         {
           "label": "When",
@@ -421,47 +421,97 @@
     }
   },
   {
-    "id": "empik-order-ready",
-    "difficulty": "Expert",
-    "sender": "Empik Orders",
-    "senderEmail": "order-status@empik.com",
-    "subject": "Your Empik order is ready for collection",
-    "receivedAt": "Monday, 9:26 AM",
+    "id": "netflix-verified-billing",
+    "difficulty": "Close inspection",
+    "sender": "Netflix",
+    "senderEmail": "info@account.netflix.com",
+    "subject": "Your next billing date",
+    "receivedAt": "Today, 11:10 AM",
     "body": [
-      "Dzień dobry,",
-      "Your order is ready to collect from Empik Warszawa — Złote Tarasy. We’ll hold it for seven days.",
-      "Bring the pickup code from the Empik app or show the order confirmation at the collection desk.",
+      "Hi,",
+      "Your next payment of €13.99 is scheduled for December 18. Your membership will continue automatically using your current payment method.",
       "{{link:0}}",
-      "Thank you for shopping with us."
+      "You can also review your plan and billing details in the Netflix app under Account. There’s no need to reply to this email."
     ],
-    "signature": "Empik Customer Service",
-    "orderDetails": {
-      "brand": "empik",
-      "orderNumber": "EMP-48217",
-      "status": "Ready for collection",
-      "items": [
-        {
-          "name": "The Atlas of Quiet Places",
-          "detail": "Quantity: 1",
-          "amount": "Paid"
-        }
-      ],
-      "fulfillment": "Warszawa — Złote Tarasy · Hold for 7 days",
-      "total": "Paid online"
-    },
+    "signature": "The Netflix team\nNetflix International B.V.",
     "links": [
       {
-        "label": "View order details",
-        "url": "https://www.empik.com/twoje-zamowienia"
+        "label": "View account",
+        "url": "https://www.netflix.com/YourAccount"
       }
     ],
     "isPhishing": false,
-    "explanation": "The sender and link use empik.com. The email includes a title, store, and order number and lets you collect using the existing app or confirmation. It requests no new payment or credentials. If you do not recognize the order, verify it in the app.",
+    "senderVerification": {
+      "method": "BIMI",
+      "organization": "Netflix",
+      "domain": "netflix.com"
+    },
+    "presentation": {
+      "kind": "subscription",
+      "brand": "Netflix",
+      "heading": "Your next billing date",
+      "detail": "Everything is set for your next month.",
+      "facts": [
+        {
+          "label": "Plan",
+          "value": "Standard"
+        },
+        {
+          "label": "Next payment",
+          "value": "December 18 · €13.99"
+        }
+      ]
+    },
+    "explanation": "This simulated mail client shows a provider-verified Netflix logo and sender badge, representing BIMI verification. That supports the sender’s identity, alongside account.netflix.com and the netflix.com account link. A logo inside an email can be copied, and BIMI does not guarantee every message is safe. Check the requested action too: this notice requests no new payment details, password, or code.",
+    "takeawayTitle": "A provider-verified logo supports the sender’s identity",
+    "signals": [
+      "The verified logo and badge belong to the mail client, not the email body.",
+      "The sender and account link use Netflix’s domains.",
+      "The notice requests no password, code, or new payment details."
+    ]
+  },
+  {
+    "id": "apple-order-ready",
+    "difficulty": "Expert",
+    "sender": "Apple Store",
+    "senderEmail": "order_acknowledgment@orders.apple.com",
+    "subject": "Your order is ready for pickup",
+    "receivedAt": "Monday, 9:26 AM",
+    "body": [
+      "Hello,",
+      "Your AirTag 4 pack is ready for pickup at Apple Regent Street. We’ll hold your order for seven days.",
+      "Bring your order confirmation and a photo ID when you visit. You can view pickup instructions and your pickup code in the Apple Store app.",
+      "{{link:0}}",
+      "Thank you for shopping with Apple."
+    ],
+    "signature": "Apple Store\nApple Retail UK Limited",
+    "orderDetails": {
+      "brand": "apple",
+      "orderNumber": "W126482917",
+      "status": "Ready for collection",
+      "items": [
+        {
+          "name": "AirTag 4 pack",
+          "detail": "Quantity: 1",
+          "amount": "£99.00"
+        }
+      ],
+      "fulfillment": "Apple Regent Street · Pickup within 7 days",
+      "total": "£99.00"
+    },
+    "links": [
+      {
+        "label": "View pickup details",
+        "url": "https://www.apple.com/shop/order/list"
+      }
+    ],
+    "isPhishing": false,
+    "explanation": "The sender is orders.apple.com and the destination stays on www.apple.com. The message includes an item, order number, and pickup location without asking for a new payment or credentials by reply. Check the same order in the Apple Store app if you do not recognize it.",
     "takeawayTitle": "An order update should match an order you made",
     "signals": [
-      "The item, store, and order number can be checked in the existing app.",
-      "The link stays on www.empik.com.",
-      "You can use the order confirmation or existing app to collect."
+      "The sender and link use Apple’s domains.",
+      "The item, store, and order number can be checked in the Apple Store app.",
+      "Pickup uses your existing order confirmation and photo ID."
     ]
   },
   {
@@ -508,7 +558,7 @@
       }
     ],
     "isPhishing": true,
-    "explanation": "The offer borrows an employer’s identity but moves onboarding to northstar-careers.com and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the careers page you originally used.",
+    "explanation": "The email copies a Workday candidate notification but sends you to northstar-careers.com and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the employer’s careers page or an established recruiter contact.",
     "takeawayTitle": "Never pay to get a job",
     "signals": [
       "The offer comes from a different domain than the application site.",
@@ -517,17 +567,25 @@
     ],
     "presentation": {
       "kind": "recruitment",
-      "brand": "Northstar Careers",
-      "heading": "Welcome to the team",
-      "detail": "Remote Operations Assistant · Offer NS-1042",
+      "brand": "workday",
+      "heading": "Your offer is ready to review",
+      "detail": "Northstar · Candidate home",
       "facts": [
+        {
+          "label": "Position",
+          "value": "Remote Operations Assistant"
+        },
+        {
+          "label": "Offer reference",
+          "value": "NS-1042"
+        },
         {
           "label": "Proposed start",
           "value": "Monday, 7 December"
         },
         {
-          "label": "Equipment deposit",
-          "value": "€89 · Refundable"
+          "label": "Status",
+          "value": "Awaiting your response"
         }
       ]
     }
@@ -535,9 +593,9 @@
   {
     "id": "workshop-schedule",
     "difficulty": "Expert",
-    "sender": "Northstar Workshop Team",
-    "senderEmail": "events@northstar.io",
-    "subject": "Room change for tomorrow’s design workshop",
+    "sender": "Slack",
+    "senderEmail": "notification@slack-workspace-updates.com",
+    "subject": "New message in #design-workshop",
     "receivedAt": "Monday, 9:31 AM",
     "body": [
       "Hello,",
@@ -546,11 +604,11 @@
       "{{link:0}}",
       "Please confirm by 6 PM so we can finalize the attendee list."
     ],
-    "signature": "Northstar Workshop Team",
+    "signature": "Slack Technologies, LLC, a Salesforce company\nNotification for the Northstar workspace.",
     "links": [
       {
-        "label": "Confirm place and view room map",
-        "url": "https://northstar-event-access.co/schedule/WS-7316"
+        "label": "View message in Slack",
+        "url": "https://northstar.slack.com.event-access.co/archives/design-workshop"
       }
     ],
     "clues": [
@@ -561,31 +619,31 @@
       },
       {
         "area": "link",
-        "note": "northstar-event-access.co is separate from northstar.io.",
+        "note": "The hostname ends in event-access.co, not slack.com. The workspace name at the start is misleading.",
         "index": 0
       }
     ],
     "isPhishing": true,
-    "explanation": "Even a familiar sender can be spoofed or compromised. A room update now requires work credentials at northstar-event-access.co, a separate domain rather than a subdomain of northstar.io. Check the event through a known company route or contact the organizer separately.",
+    "explanation": "The email copies a Slack notification and a familiar workshop conversation. Its button leads to event-access.co, not slack.com, then asks for work credentials. Open your existing Slack app and check the channel there rather than signing in through this message.",
     "takeawayTitle": "A familiar sender can hide a new destination",
     "signals": [
-      "The destination is northstar-event-access.co, not a subdomain of northstar.io.",
+      "The destination is event-access.co, with northstar.slack.com added as a misleading prefix.",
       "A public room update unexpectedly requires work credentials.",
       "The existing registration is used as a pretext for an urgent confirmation."
     ],
     "presentation": {
-      "kind": "event",
-      "brand": "Northstar Workshops",
-      "heading": "A new room for tomorrow",
-      "detail": "Design systems workshop · 09:30",
+      "kind": "chat",
+      "brand": "Slack",
+      "heading": "New message in #design-workshop",
+      "detail": "Northstar workspace",
       "facts": [
         {
-          "label": "Venue",
-          "value": "Studio 4 · East building"
+          "label": "From",
+          "value": "Northstar Workshop Team"
         },
         {
-          "label": "Registration",
-          "value": "WS-7316"
+          "label": "Channel",
+          "value": "#design-workshop"
         }
       ]
     }
@@ -634,9 +692,9 @@
   {
     "id": "supplier-account-change",
     "difficulty": "Expert",
-    "sender": "Avery Collins · Ridgeway Supply",
-    "senderEmail": "avery@ridgeway-supplies.com",
-    "subject": "Re: Invoice RW-2026-184 — updated remittance details",
+    "sender": "T-Mobile Business",
+    "senderEmail": "billing@t-mobile-business.com",
+    "subject": "Re: Invoice TM-2026-184 — updated payment details",
     "receivedAt": "Monday, 10:18 AM",
     "body": [
       "Hi,",
@@ -644,18 +702,18 @@
       "{{link:0}}",
       "Use the revised payment details for today’s transfer. I’m away from my desk this afternoon; reply to this email if you need anything and I’ll pick it up between meetings."
     ],
-    "signature": "Avery Collins\nAccounts · Ridgeway Supply",
+    "signature": "T-Mobile Business\nAccounts Receivable",
     "links": [
       {
         "label": "View revised payment instructions",
-        "url": "https://ridgeway-invoice-updates.net/RW-2026-184"
+        "url": "https://t-mobile-business-payments.com/invoices/TM-2026-184"
       }
     ],
     "clues": [
       {
         "area": "sender",
         "note": "Verify this address against your existing supplier records before changing payments.",
-        "text": "avery@ridgeway-supplies.com"
+        "text": "billing@t-mobile-business.com"
       },
       {
         "area": "body",
@@ -669,7 +727,7 @@
       }
     ],
     "isPhishing": true,
-    "explanation": "The email tries to redirect an invoice payment to new bank details, adds time pressure, and keeps verification inside the same conversation. Treat payment changes as unverified until confirmed through a phone number or contact already in your supplier records.",
+    "explanation": "The message copies T-Mobile’s billing style but tries to redirect a payment to a new bank account. The sender and payment page use separate lookalike domains. Verify any bank-detail change through the T-Mobile app or an existing account contact, rather than replying to this email.",
     "takeawayTitle": "Verify sensitive changes independently",
     "signals": [
       "The sender address needs to be checked against existing supplier records.",
@@ -678,9 +736,9 @@
     ],
     "presentation": {
       "kind": "invoice",
-      "brand": "Ridgeway Supply",
-      "heading": "Revised remittance advice",
-      "detail": "Invoice RW-2026-184",
+      "brand": "T-Mobile",
+      "heading": "Your business invoice",
+      "detail": "Invoice TM-2026-184",
       "facts": [
         {
           "label": "Amount due",
@@ -696,20 +754,20 @@
   {
     "id": "oauth-consent",
     "difficulty": "Expert",
-    "sender": "Workspace PDF Tools",
-    "senderEmail": "connect@workspace-pdf.app",
-    "subject": "Your shared PDF is ready — connect to view",
+    "sender": "Adobe Acrobat",
+    "senderEmail": "message@acrobat-documentcloud.com",
+    "subject": "A PDF has been shared with you",
     "receivedAt": "Today, 11:02 AM",
     "body": [
-      "Your PDF preview is ready. Connect Workspace PDF Tools to your Microsoft account to unlock the document.",
+      "Your PDF preview is ready. Connect Adobe Acrobat to your Microsoft account to unlock the document.",
       "{{link:0}}",
       "Choose Accept on the permissions screen. This one-time connection keeps future previews available without signing in again."
     ],
-    "signature": "Workspace PDF Tools · Document services",
+    "signature": "Adobe Acrobat\nAdobe, 345 Park Avenue, San Jose, CA 95110, USA",
     "links": [
       {
-        "label": "Connect Microsoft account",
-        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00000000-0000-4000-8000-000000000000&redirect_uri=https%3A%2F%2Fworkspace-pdf.app%2Fcallback&response_type=code&scope=Mail.Read%20Files.Read.All%20offline_access"
+        "label": "Open in Acrobat",
+        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00000000-0000-4000-8000-000000000000&redirect_uri=https%3A%2F%2Facrobat-documentcloud.com%2Fcallback&response_type=code&scope=Mail.Read%20Files.Read.All%20offline_access"
       }
     ],
     "isPhishing": true,
@@ -734,9 +792,9 @@
     ],
     "presentation": {
       "kind": "consent",
-      "brand": "Workspace PDF Tools",
-      "heading": "Connect your account",
-      "detail": "Permission request preview · Publisher unverified",
+      "brand": "Adobe Acrobat",
+      "heading": "A PDF has been shared with you",
+      "detail": "Quarterly report.pdf",
       "facts": [
         {
           "label": "Mail",
@@ -749,10 +807,6 @@
         {
           "label": "Access duration",
           "value": "Maintain access when you are away"
-        },
-        {
-          "label": "Shared file",
-          "value": "Quarterly report.pdf"
         }
       ]
     }
@@ -765,8 +819,8 @@
     "subject": "Your session needs to reconnect",
     "receivedAt": "Today, 11:04 AM",
     "body": [
-      "Your connection was interrupted. Your answers have been saved, but the next round is waiting for account verification.",
-      "Continue below and sign in with your work account to restore your score.",
+      "Your connection was interrupted. Your answers are saved, but we couldn’t restore your session automatically.",
+      "To keep your progress, sign in with your work account, then continue.",
       "{{link:0}}"
     ],
     "signature": "Phishing Detective · Progress recovery",
@@ -799,37 +853,31 @@
     "presentation": {
       "kind": "game",
       "brand": "Phishing Detective",
-      "heading": "Ready for your next message?",
-      "detail": "Session recovery",
-      "facts": [
-        {
-          "label": "Progress",
-          "value": "Saved"
-        },
-        {
-          "label": "Connection",
-          "value": "Verification required"
-        }
-      ]
+      "heading": "We couldn’t restore your session",
+      "detail": "Reconnect to continue your game."
     }
   },
   {
     "id": "embedded-sign-in-window",
     "difficulty": "Expert",
-    "sender": "Northstar Workspace",
-    "senderEmail": "workspace-alert@northstar.io",
-    "subject": "Q4 project briefing is ready to review",
+    "sender": "Salesforce",
+    "senderEmail": "reports@northstar.io",
+    "subject": "Q4 pipeline briefing was shared with you",
     "receivedAt": "Monday, 10:42 AM",
     "body": [
-      "The project briefing is ready for your review.",
+      "Your Q4 pipeline briefing is ready for review.",
       "{{link:0}}",
-      "To continue, use the workspace sign-in window shown below. Your document will open as soon as the session is confirmed."
+      "To open the report, use the Salesforce sign-in window below. Your report will open as soon as your session is confirmed."
     ],
-    "signature": "Northstar Workspace · Document notifications",
+    "signature": "Salesforce\nReport notifications for Northstar",
     "links": [
       {
-        "label": "Open shared file",
-        "url": "https://files.northstar.io/shared/briefing"
+        "label": "Open shared report",
+        "url": "https://northstar.my.salesforce.com/lightning/r/Report/00O8A000002X9bU/view"
+      },
+      {
+        "label": "Log In",
+        "url": "https://salesforce-report-access.com/session"
       }
     ],
     "browserPrompt": true,
@@ -837,15 +885,20 @@
       {
         "area": "body",
         "note": "The message asks you to use a sign-in window embedded in its own content.",
-        "text": "workspace sign-in window shown below"
+        "text": "Salesforce sign-in window below"
       },
       {
         "area": "browserPrompt",
         "note": "That address and title bar are page content, not the browser’s real address bar."
+      },
+      {
+        "area": "link",
+        "index": 1,
+        "note": "The drawn address bar says login.salesforce.com, but this button leads to salesforce-report-access.com."
       }
     ],
     "isPhishing": true,
-    "explanation": "A page can draw a convincing browser window, complete with a copied address bar. The sign-in here is embedded inside the message itself. An address drawn in email content does not prove where credentials will go. Return to your known workspace route instead.",
+    "explanation": "This email draws a Salesforce login window inside its own content, including a copied login.salesforce.com address bar. Inspecting its Log In button reveals salesforce-report-access.com. The address drawn inside the message is not the browser’s real address bar. Open Salesforce through your usual app or bookmark instead.",
     "takeawayTitle": "Check the browser chrome itself",
     "signals": [
       "The second sign-in window is embedded inside the document preview.",
@@ -854,9 +907,9 @@
     ],
     "presentation": {
       "kind": "workspace",
-      "brand": "Northstar Workspace",
-      "heading": "Q4 project briefing",
-      "detail": "Shared by Projects · Read-only preview"
+      "brand": "Salesforce",
+      "heading": "Q4 pipeline briefing",
+      "detail": "Report shared by Northstar Sales Operations"
     }
   }
 ]

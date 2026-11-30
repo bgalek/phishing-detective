@@ -6,10 +6,9 @@ export default function OrderSummary({ details }: OrderSummaryProps) {
   return (
     <section className="order-summary" aria-labelledby="order-summary-title">
       <div className="order-summary-header">
-        <span className="order-summary-brand">{details.brand}</span>
+        <h4 id="order-summary-title">Order details</h4>
         <span className="order-summary-status">{details.status}</span>
       </div>
-      <h3 id="order-summary-title">Order details</h3>
       <p className="order-summary-number">Order #{details.orderNumber}</p>
       <ul className="order-summary-items">
         {details.items.map(function renderItem(item) {

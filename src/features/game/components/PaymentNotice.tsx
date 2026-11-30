@@ -1,4 +1,5 @@
 import type { Clue, Level, PaymentDetails } from "../data/levels";
+import EmailBrand from "./EmailBrand";
 import MailLink from "./MailLink";
 
 type PaymentNoticeProps = { level: Level; details: PaymentDetails; clues: Clue[] };
@@ -6,11 +7,7 @@ type PaymentNoticeProps = { level: Level; details: PaymentDetails; clues: Clue[]
 export default function PaymentNotice({ level, details, clues }: PaymentNoticeProps) {
   return (
     <article className="paypal-email" aria-labelledby="payment-title">
-      <div className="paypal-brand">
-        <span className="paypal-mark" aria-hidden="true">
-          <span>P</span>
-        </span>
-      </div>
+      <EmailBrand brand="PayPal" />
       <h3 id="payment-title">
         You sent <strong>{details.amount}</strong> to <strong>{details.merchant}</strong>
       </h3>

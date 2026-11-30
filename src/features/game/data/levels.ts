@@ -29,6 +29,9 @@ export type EmailPresentation = {
     | "parcel"
     | "voicemail"
     | "security"
+    | "support"
+    | "chat"
+    | "subscription"
     | "calendar"
     | "recruitment"
     | "event"
@@ -61,6 +64,7 @@ export type Level = {
   orderDetails?: OrderDetails;
   paymentDetails?: PaymentDetails;
   browserPrompt?: boolean;
+  senderVerification?: { method: "BIMI"; organization: string; domain: string };
 };
 
 function readClue(clue: { area: string; text?: string; index?: number; note: string }): Clue {
@@ -90,6 +94,9 @@ function readPresentation(presentation: {
     kind !== "parcel" &&
     kind !== "voicemail" &&
     kind !== "security" &&
+    kind !== "support" &&
+    kind !== "chat" &&
+    kind !== "subscription" &&
     kind !== "calendar" &&
     kind !== "recruitment" &&
     kind !== "event" &&
@@ -103,10 +110,23 @@ function readPresentation(presentation: {
   return { ...presentation, kind };
 }
 
+function readVerification(verification: {
+  method: string;
+  organization: string;
+  domain: string;
+}): NonNullable<Level["senderVerification"]> {
+  if (verification.method !== "BIMI")
+    throw new Error(`Unknown sender verification: ${verification.method}`);
+  return { ...verification, method: "BIMI" };
+}
+
 // JSON imports widen string literals; validate clue areas instead of using a type assertion.
 export const levels: Level[] = levelData.map(function readLevel(level) {
   return {
     ...level,
+    senderVerification: level.senderVerification
+      ? readVerification(level.senderVerification)
+      : undefined,
     clues: level.clues?.map(readClue),
     presentation: level.presentation ? readPresentation(level.presentation) : undefined,
   };
