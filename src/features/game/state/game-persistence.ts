@@ -1,5 +1,5 @@
 import type { ActorRefFrom, SnapshotFrom } from "xstate";
-import { levels } from "../data/levels";
+import { isPhishingLink, levels } from "../data/levels";
 import { FEEDBACK_DURATION, gameMachine, type GameAnswer } from "./game-machine";
 
 const STORAGE_KEY = "phishing-detective-game-state";
@@ -18,7 +18,13 @@ function isAnswer(value: unknown, levelId: number): value is GameAnswer {
     typeof value.isPhishing === "boolean" &&
     typeof value.correct === "boolean" &&
     levelId < levels.length &&
-    value.correct === (value.isPhishing === levels[levelId].isPhishing)
+    (value.openedLink === undefined
+      ? value.correct === (value.isPhishing === levels[levelId].isPhishing)
+      : Number.isInteger(value.openedLink) &&
+        typeof value.openedLink === "number" &&
+        isPhishingLink(levels[levelId], value.openedLink) &&
+        value.isPhishing === false &&
+        value.correct === false)
   );
 }
 

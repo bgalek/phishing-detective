@@ -1,11 +1,12 @@
 import { assign, setup } from "xstate";
-import { levels } from "../data/levels";
+import { isPhishingLink, levels } from "../data/levels";
 
 export const FEEDBACK_DURATION = 5000;
 
 export type GameAnswer = {
   isPhishing: boolean;
   correct: boolean;
+  openedLink?: number;
 };
 
 export type GameContext = {
@@ -17,6 +18,7 @@ export type GameContext = {
 
 export type GameEvent =
   | { type: "GUESS"; isPhishing: boolean }
+  | { type: "OPEN_LINK"; index: number }
   | { type: "RESUME_FEEDBACK" }
   | { type: "PAUSE_FEEDBACK" }
   | { type: "CONTINUE" }
@@ -39,6 +41,12 @@ export const gameMachine = setup({
     events: {} as GameEvent,
   },
   guards: {
+    isPhishingLink: function clickedPhishingLink({ context, event }) {
+      return (
+        event.type === "OPEN_LINK" &&
+        isPhishingLink(levels[context.levelOrder[context.levelIndex]], event.index)
+      );
+    },
     isLastLevel: function isLastLevel({ context }) {
       return context.levelIndex === levels.length - 1;
     },
@@ -49,6 +57,16 @@ export const gameMachine = setup({
     },
   },
   actions: {
+    recordLinkFailure: assign(function recordLinkFailure({ context, event }) {
+      if (event.type !== "OPEN_LINK") return {};
+      return {
+        answers: [
+          ...context.answers,
+          { isPhishing: false, correct: false, openedLink: event.index },
+        ],
+        feedbackDeadline: Date.now() + FEEDBACK_DURATION,
+      };
+    }),
     recordAnswer: assign(function recordAnswer({ context, event }) {
       if (event.type !== "GUESS") return {};
       const currentLevel = levels[context.levelOrder[context.levelIndex]];
@@ -85,6 +103,7 @@ export const gameMachine = setup({
     playing: {
       on: {
         GUESS: { target: "feedback", actions: "recordAnswer" },
+        OPEN_LINK: { guard: "isPhishingLink", target: "feedback", actions: "recordLinkFailure" },
       },
     },
     feedback: {

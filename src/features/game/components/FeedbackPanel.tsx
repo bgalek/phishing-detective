@@ -20,6 +20,7 @@ export default function FeedbackPanel({
   onContinue,
 }: FeedbackPanelProps) {
   const correct = context.answers[context.levelIndex].correct;
+  const openedLink = context.answers[context.levelIndex].openedLink;
   const streak = currentStreak(context.answers);
   const isLast = context.levelIndex === levels.length - 1;
   const [elapsed] = useState(function getInitialElapsed() {
@@ -45,7 +46,13 @@ export default function FeedbackPanel({
           {correct ? "✓" : "!"}
         </span>
         <div>
-          <h2 id="feedback-title">{correct ? "Correct." : "Not quite."}</h2>
+          <h2 id="feedback-title">
+            {openedLink !== undefined
+              ? "You opened a phishing link."
+              : correct
+                ? "Correct."
+                : "Not quite."}
+          </h2>
           <p id="feedback-summary">
             This message is {level.isPhishing ? "phishing" : "legitimate"}.
             {level.isPhishing && !correct ? " The clues are highlighted above." : ""}

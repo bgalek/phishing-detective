@@ -6,6 +6,7 @@ type InspectionButtonProps = {
   label: string;
   className?: string;
   destination?: string;
+  onActivate?: () => void;
 };
 
 // Explicit hover/focus handling also supports iPad Safari without interestfor polyfills.
@@ -15,6 +16,7 @@ export default function InspectionButton({
   label,
   className = "",
   destination,
+  onActivate,
 }: InspectionButtonProps) {
   const [isInspected, setIsInspected] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -44,13 +46,25 @@ export default function InspectionButton({
     hovered.current = false;
     cancelClose();
     closeTimer.current = setTimeout(function closeIfInactive() {
-      if (!pinned.current && !hovered.current && document.activeElement !== trigger.current)
+      if (
+        !pinned.current &&
+        !hovered.current &&
+        !trigger.current?.parentElement?.contains(document.activeElement)
+      )
         setIsInspected(false);
     }, 150);
   }
   function inspect() {
     pinned.current = true;
     show();
+  }
+  function activate() {
+    if (onActivate) {
+      dismiss();
+      onActivate();
+    } else {
+      inspect();
+    }
   }
   function positionTooltip(node: HTMLSpanElement | null) {
     tooltip.current = node;
@@ -74,7 +88,7 @@ export default function InspectionButton({
       function outside(event: PointerEvent) {
         if (
           event.target instanceof Node &&
-          !trigger.current?.contains(event.target) &&
+          !trigger.current?.parentElement?.contains(event.target) &&
           !tooltip.current?.contains(event.target)
         )
           dismiss();
@@ -107,14 +121,15 @@ export default function InspectionButton({
         className={className}
         type="button"
         data-destination={destination}
-        aria-expanded={isInspected}
-        aria-controls={isInspected ? destinationId : undefined}
+        aria-expanded={onActivate ? undefined : isInspected}
+        aria-controls={!onActivate && isInspected ? destinationId : undefined}
+        aria-describedby={onActivate && isInspected ? destinationId : undefined}
         aria-label={label}
         onPointerEnter={enter}
         onPointerLeave={scheduleClose}
         onFocus={show}
         onBlur={scheduleClose}
-        onClick={inspect}
+        onClick={activate}
       >
         {children}
       </button>

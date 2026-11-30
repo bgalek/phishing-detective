@@ -126,11 +126,11 @@
     "difficulty": "Read closely",
     "sender": "DHL Express",
     "senderEmail": "delivery@dhl-shipment-status.com",
-    "subject": "DHL Express: delivery on hold — 7391846205",
+    "subject": "DHL Express — Delivery notification for shipment 7391846205",
     "receivedAt": "Today, 10:18 AM",
     "body": [
-      "Hello,",
-      "Our driver could not verify the apartment number on your shipping label. Your parcel is being held at the local depot.",
+      "Dear Customer,",
+      "Your DHL Express shipment could not be delivered because the apartment number on the shipping label is missing. Your shipment is currently on hold at our delivery facility.",
       "Confirm your address and pay the €1.95 redelivery fee by 8 PM to reserve the next delivery slot.",
       "{{link:0}}",
       "Unconfirmed shipments will be returned to the sender after 48 hours."
@@ -138,7 +138,7 @@
     "signature": "DHL Express\nExcellence. Simply delivered.",
     "links": [
       {
-        "label": "Schedule redelivery",
+        "label": "Reschedule delivery",
         "url": "https://dhl.q8r4-parcel.top/delivery/7391846205"
       }
     ],
@@ -170,16 +170,16 @@
     "presentation": {
       "kind": "parcel",
       "brand": "DHL Express",
-      "heading": "We couldn’t deliver your shipment",
-      "detail": "Waybill number: 7391846205",
+      "heading": "Your shipment is on hold",
+      "detail": "Delivery notification",
       "facts": [
         {
-          "label": "Shipment status",
-          "value": "On hold — address incomplete"
+          "label": "Waybill number",
+          "value": "7391846205"
         },
         {
-          "label": "Next step",
-          "value": "Schedule a new delivery"
+          "label": "Shipment status",
+          "value": "Delivery attempted — address incomplete"
         }
       ]
     }
@@ -291,23 +291,29 @@
   {
     "id": "unexpected-sign-in-approvals",
     "difficulty": "Close inspection",
-    "sender": "Microsoft account team",
-    "senderEmail": "account-security@accountprotection-microsoft.com",
-    "subject": "Ticket IT-2048: authentication prompts",
+    "sender": "Morgan Ellis (Jira)",
+    "senderEmail": "jira@northstar-atlassian.com",
+    "subject": "[Jira] IT-2048 Morgan Ellis commented: Repeated authentication prompts",
     "receivedAt": "Today, 10:27 AM",
     "body": [
-      "Hello,",
+      "Morgan Ellis commented:",
       "We’re investigating a stalled authentication session that is generating repeated requests on your phone.",
       "Approve the next request to stop the notifications, then reply with the number shown in your authenticator. This will let us clear the session from the queue.",
-      "Please complete this step within ten minutes so we can close your ticket."
+      "Please complete this step within ten minutes so we can close your ticket.",
+      "{{link:0}}"
     ],
-    "signature": "Microsoft account team\nMicrosoft Corporation",
-    "links": [],
+    "signature": "Jira Service Management\nNorthstar IT Service Desk\nThis message was sent by Jira Service Management.",
+    "links": [
+      {
+        "label": "View request",
+        "url": "https://northstar.atlassian.net.support-desk.co/servicedesk/customer/portal/1/IT-2048"
+      }
+    ],
     "clues": [
       {
         "area": "sender",
-        "note": "accountprotection-microsoft.com is a lookalike, not Microsoft’s accountprotection.microsoft.com.",
-        "text": "account-security@accountprotection-microsoft.com"
+        "note": "northstar-atlassian.com is a separate domain, not an Atlassian notification domain. A familiar issue-tracker layout does not authenticate a sender.",
+        "text": "jira@northstar-atlassian.com"
       },
       {
         "area": "body",
@@ -318,21 +324,36 @@
         "area": "body",
         "note": "A support agent should not ask you to share an authentication number.",
         "text": "reply with the number shown"
+      },
+      {
+        "area": "link",
+        "index": 0,
+        "note": "The destination belongs to support-desk.co. The northstar.atlassian.net prefix is only a subdomain controlled by that site."
       }
     ],
     "isPhishing": true,
-    "explanation": "This is an attempt to turn repeated sign-in prompts into an approval. Real support should not ask you to approve an unknown sign-in or send an authenticator number by email. Deny the requests and contact IT through your existing staff directory.",
+    "explanation": "This is an attempt to turn repeated sign-in prompts into an approval, disguised as a Jira support comment. Real support should not ask you to approve an unknown sign-in or send an authenticator number by email. The sender and request link use lookalike domains. Deny the requests and open your usual IT service portal independently.",
     "takeawayTitle": "Never approve a sign-in you did not start",
     "signals": [
       "You did not initiate the sign-in requests.",
       "The email asks you to approve a request and share an authentication number.",
-      "The sending domain imitates Microsoft’s account-protection service."
+      "The Jira-style sender and request link use domains outside your usual Atlassian service portal."
     ],
     "presentation": {
       "kind": "support",
-      "brand": "Microsoft",
-      "heading": "Confirm your recent sign-in",
-      "detail": "Account security case IT-2048"
+      "brand": "Jira",
+      "heading": "IT-2048 Repeated authentication prompts",
+      "detail": "Northstar IT Service Desk / Request activity",
+      "facts": [
+        {
+          "label": "Status",
+          "value": "Waiting for customer"
+        },
+        {
+          "label": "Request type",
+          "value": "Account access"
+        }
+      ]
     }
   },
   {
@@ -815,46 +836,46 @@
     "id": "game-control-impersonation",
     "difficulty": "Expert",
     "sender": "Phishing Detective · Session support",
-    "senderEmail": "session@phishing-detective.support",
+    "senderEmail": "session@phishing.ananasy-it.com",
     "subject": "Your session needs to reconnect",
     "receivedAt": "Today, 11:04 AM",
     "body": [
-      "Your connection was interrupted. Your answers are saved, but we couldn’t restore your session automatically.",
-      "To keep your progress, sign in with your work account, then continue.",
+      "The message body could not be loaded because the connection was interrupted.",
+      "Retry to reload this message. Your progress has been saved.",
       "{{link:0}}"
     ],
     "signature": "Phishing Detective · Progress recovery",
     "links": [
       {
-        "label": "Continue →",
-        "url": "https://phishing-detective.support/session/verify"
+        "label": "RETRY",
+        "url": "https://phishing.ananasy-it.com/message/retry"
       }
     ],
     "isPhishing": true,
-    "explanation": "This email impersonates the game itself. Its green Continue button is part of the message, not a real game control. It leads to phishing-detective.support and asks for work credentials to recover a score. The game does not need your work account. Check where a control sits and inspect its destination before trusting familiar styling.",
+    "explanation": "This email impersonates a loading error in the game itself. The RETRY button is part of the message, not a real app control. It points to phishing.ananasy-it.com, a lookalike of the real phishing.ananasy.it site. The actual domain is ananasy-it.com, not ananasy.it. Inspect the destination before using a recovery control inside a message.",
     "takeawayTitle": "Message content can imitate the app around it",
     "signals": [
-      "The supposed game control is inside the email body.",
-      "Its destination is an external account-verification site.",
-      "Work credentials are unrelated to continuing this game."
+      "The supposed recovery control is inside the email body.",
+      "The RETRY button leads to ananasy-it.com rather than ananasy.it.",
+      "A message can imitate a loading error to make its link look like an app control."
     ],
     "clues": [
       {
         "area": "body",
-        "text": "sign in with your work account",
-        "note": "A game-progress prompt should not require work credentials."
+        "text": "Retry to reload this message.",
+        "note": "These instructions are part of the email content, not a message from the app."
       },
       {
         "area": "link",
         "index": 0,
-        "note": "This is a link inside an email, leading to an external verification site, rather than the game’s Continue action."
+        "note": "phishing.ananasy-it.com belongs to ananasy-it.com. The real game is on phishing.ananasy.it."
       }
     ],
     "presentation": {
       "kind": "game",
       "brand": "Phishing Detective",
-      "heading": "We couldn’t restore your session",
-      "detail": "Reconnect to continue your game."
+      "heading": "Error loading message",
+      "detail": "The message body is temporarily unavailable."
     }
   },
   {
@@ -873,7 +894,8 @@
     "links": [
       {
         "label": "Open shared report",
-        "url": "https://northstar.my.salesforce.com/lightning/r/Report/00O8A000002X9bU/view"
+        "url": "https://northstar.my.salesforce.com/lightning/r/Report/00O8A000002X9bU/view",
+        "isPhishing": false
       },
       {
         "label": "Log In",

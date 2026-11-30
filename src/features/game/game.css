@@ -466,7 +466,13 @@ a:focus-visible,
   white-space: pre-line;
 }
 .mail-link-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   max-inline-size: 100%;
+}
+.mail-link-container > .mail-link {
+  min-inline-size: 0;
 }
 .mail-link {
   position: relative;

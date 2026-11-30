@@ -1,155 +1,54 @@
-/* Each imitation follows its own sender's visual language, including genuine messages. */
-.brand-dhl,
-.brand-twilio,
-.brand-microsoft,
-.brand-calendar,
-.brand-slack,
-.brand-adobe,
-.brand-apple {
+/* Downloaded brand artwork is served locally; see docs/brand-assets.md. */
+.email-brand-logo {
   display: inline-flex;
+  max-inline-size: 100%;
   align-items: center;
   gap: 10px;
+  vertical-align: middle;
   line-height: 1.2;
 }
-.brand-dhl {
-  gap: 7px;
-  color: #d40511;
-}
-.brand-dhl strong {
-  font:
-    italic 900 47px/1 Arial,
-    sans-serif;
-  letter-spacing: -4px;
-}
-.brand-dhl i {
-  inline-size: 25px;
-  block-size: 15px;
-  background: repeating-linear-gradient(to bottom, currentColor 0 3px, transparent 3px 6px);
-}
-.brand-amazon {
-  position: relative;
-  display: inline-block;
-  padding-block-end: 10px;
-  font:
-    750 30px/1 Arial,
-    sans-serif;
-  letter-spacing: -1.5px;
-}
-.brand-amazon svg {
-  position: absolute;
-  inset: auto auto -2px 17px;
-  inline-size: 96px;
-  block-size: 23px;
-}
-.brand-apple {
-  color: #1d1d1f;
-  font-size: 19px;
-  font-weight: 600;
-}
-.brand-apple svg {
-  inline-size: 23px;
-  block-size: 28px;
-}
-.brand-twilio {
-  color: #d91b38;
-  font:
-    750 31px/1 Arial,
-    sans-serif;
-  letter-spacing: -1.4px;
-}
-.brand-twilio svg {
-  inline-size: 34px;
-  block-size: 34px;
-}
-.brand-microsoft {
-  color: #666;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: -0.6px;
-}
-.brand-microsoft svg {
-  inline-size: 25px;
-  block-size: 25px;
-}
-.brand-calendar {
-  color: #5f6368;
-  font-size: 21px;
-  font-weight: 400;
-  letter-spacing: -0.5px;
-}
-.brand-calendar svg {
-  inline-size: 39px;
-  block-size: 39px;
-}
-.brand-workday {
-  position: relative;
-  display: inline-block;
-  padding-block-start: 19px;
-  color: #005a9c;
-  font:
-    600 32px/1 Arial,
-    sans-serif;
-  letter-spacing: -1px;
-}
-.brand-workday svg {
-  position: absolute;
-  inset: 0 10% auto;
-  inline-size: 80%;
-  block-size: 25px;
-}
-.brand-slack {
-  color: #1d1c1d;
-  font:
-    750 35px/1 Arial,
-    sans-serif;
-  letter-spacing: -1.5px;
-}
-.brand-slack svg {
-  inline-size: 34px;
-  block-size: 34px;
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-.brand-tmobile {
-  color: inherit;
-  font:
-    700 29px/1.1 Georgia,
-    serif;
-  letter-spacing: -1px;
-}
-.brand-tmobile > span {
-  padding-inline: 2px;
-}
-.brand-salesforce {
-  display: inline-block;
-}
-.brand-salesforce svg {
+.email-brand-logo img {
   display: block;
-  inline-size: 112px;
-  block-size: 76px;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  object-fit: contain;
 }
-.brand-adobe {
-  color: #d9251c;
+.email-brand-logo > span {
   font-size: 20px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.4px;
 }
-.brand-adobe svg {
-  inline-size: 32px;
-  block-size: 32px;
+.brand-jira > span {
+  color: #172b4d;
+  font-size: 26px;
 }
-.brand-netflix {
-  color: #e50914;
-  font:
-    900 34px/1 Arial,
-    sans-serif;
-  letter-spacing: -1.8px;
+.brand-google-calendar > span {
+  color: #5f6368;
+  font-weight: 400;
+}
+.brand-adobe-acrobat > span {
+  color: #d9251c;
+}
+.email-brand-logo.paypal-brand {
+  display: inline-flex;
+  justify-content: center;
+}
+.order-email-amazon .order-masthead {
+  background: #fff;
+  color: #565959;
+  border-block-end: 1px solid #e2e5e8;
+  padding-block: 8px;
+}
+.drive-wordmark > img {
+  display: block;
+  object-fit: contain;
 }
 
 .parcel-email {
   inline-size: min(100%, 660px);
   margin-inline: auto;
-  border: 1px solid #e2e2e2;
+  border: 1px solid #e5e5e5;
   color: #333;
   background: #fff;
   font:
@@ -161,46 +60,75 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 24px 30px;
+  padding: 24px 32px;
   color: #d40511;
   background: #ffcc00;
 }
-.parcel-masthead > span:last-child {
-  font-size: 15px;
-  font-style: italic;
+.parcel-service {
+  max-inline-size: 15ch;
+  font-size: 12px;
   font-weight: 700;
+  line-height: 1.4;
+  text-align: end;
 }
 .parcel-content {
-  padding: 30px;
+  padding: 32px;
 }
 .parcel-tracking {
-  margin-block-end: 12px;
+  margin-block-end: 24px;
   color: #666;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.parcel-status-icon {
+  display: block;
+  inline-size: 60px;
+  block-size: 60px;
+  margin-block-end: 20px;
+  fill: #fff;
+  stroke: #d40511;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .parcel-content h3 {
   color: #d40511;
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 700;
   line-height: 1.2;
   text-wrap: wrap;
+  text-transform: uppercase;
 }
 .parcel-content .email-facts {
   margin-block: 24px;
-  border-inline-start: 4px solid #ffcc00;
+  border-block-start: 1px solid #ddd;
+  border-block-end: 1px solid #ddd;
   border-radius: 0;
-  background: #f5f5f5;
+  background: #fff;
+}
+.parcel-content .email-facts dt {
+  color: #666;
+  font-size: 11px;
+}
+.parcel-content .email-facts dd {
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
 }
 .parcel-content .mail-link {
   display: inline-block;
   min-block-size: 46px;
   padding: 12px 22px;
   border: 0;
-  border-radius: 0;
+  border-radius: 3px;
   color: #fff;
   background: #d40511;
   font-weight: 700;
   text-align: center;
+  text-transform: uppercase;
+  font-size: 13px;
 }
 .parcel-content .mail-link:hover {
   background: #aa0410;
@@ -216,6 +144,9 @@
   margin-block-end: 12px;
   white-space: pre-line;
   font-weight: 600;
+}
+.parcel-footer p + p {
+  margin-block-start: 10px;
 }
 
 .order-email {
@@ -384,22 +315,53 @@
   padding-block: 20px;
 }
 .email-notice.email-support {
-  --email-accent: #0067b8;
-  padding: 32px;
-  border: 1px solid #d1d1d1;
-  border-radius: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
+  --email-accent: #0c66e4;
+  padding: 28px;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  color: #172b4d;
+  font-family: Arial, sans-serif;
+}
+.email-support .email-brand {
+  display: block;
+  margin-block-end: 24px;
+  padding-block-end: 20px;
+  border-block-end: 1px solid #dfe1e6;
 }
 .email-support .email-notice-header h3 {
-  font-size: 25px;
+  color: #172b4d;
+  font-size: 21px;
   font-weight: 600;
 }
+.email-support .email-notice-header > p {
+  color: #626f86;
+  font-size: 12px;
+}
+.email-support .email-facts {
+  border-radius: 3px;
+  background: #f4f5f7;
+}
 .email-support .email-copy {
+  padding: 20px;
+  border-inline-start: 3px solid #dfe1e6;
   font-size: 14px;
 }
+.email-support .email-copy > p:first-child {
+  color: #172b4d;
+  font-weight: 700;
+}
+.email-support .mail-link {
+  display: inline-block;
+  min-block-size: 44px;
+  padding: 11px 18px;
+  border-radius: 3px;
+  background: #0c66e4;
+  color: #fff;
+}
 .email-support .message-signoff {
-  color: #666;
-  border-block-start: 0;
+  color: #626f86;
+  font-size: 11px;
+  border-block-start: 1px solid #dfe1e6;
 }
 
 .email-notice.email-calendar {
@@ -597,7 +559,7 @@
   gap: 12px;
   padding: 24px;
 }
-.mock-sign-in .brand-salesforce svg {
+.mock-sign-in .brand-salesforce img {
   inline-size: 96px;
   block-size: 66px;
 }
@@ -710,7 +672,7 @@
   font-size: 14px;
 }
 .email-subscription .mail-link-container {
-  display: block;
+  display: flex;
 }
 .email-subscription .mail-link {
   display: block;
@@ -729,7 +691,7 @@
   padding: 0;
   background: #111;
 }
-.sender-avatar-verified > svg {
+.sender-avatar-verified > img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -794,7 +756,7 @@
   .consent-permissions {
     padding: 16px;
   }
-  .brand-calendar {
+  .brand-google-calendar > span {
     font-size: 19px;
   }
 }

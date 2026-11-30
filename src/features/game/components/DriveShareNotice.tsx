@@ -10,15 +10,13 @@ export default function DriveShareNotice({ level, clues }: DriveShareNoticeProps
 
   return (
     <article className="drive-share-email">
-      <div className="drive-wordmark" aria-label="Google Drive">
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#0066da" d="m16 30-7 12h29l7-12Z" />
-          <path fill="#00ac47" d="M17 5 3 30l7 12L31 5Z" />
-          <path fill="#ffba00" d="M17 5h14l14 25H31Z" />
-          <path fill="#00832d" d="m3 30 7 12 7-12Z" />
-          <path fill="#2684fc" d="m31 30 7 12 7-12Z" />
-          <path fill="#ea4335" d="m17 5 7 12 7-12Z" />
-        </svg>
+      <div className="drive-wordmark">
+        <img
+          src={`${import.meta.env.BASE_URL}brands/google-drive.svg`}
+          width={36}
+          height={34}
+          alt="Google Drive"
+        />
         <span aria-hidden="true">Drive</span>
       </div>
       <section className="drive-share-card">

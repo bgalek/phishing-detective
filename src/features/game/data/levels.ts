@@ -55,7 +55,7 @@ export type Level = {
   receivedAt: string;
   body: string[];
   signature: string;
-  links: { label: string; url: string }[];
+  links: { label: string; url: string; isPhishing?: boolean }[];
   isPhishing: boolean;
   explanation: string;
   takeawayTitle: string;
@@ -66,6 +66,11 @@ export type Level = {
   browserPrompt?: boolean;
   senderVerification?: { method: "BIMI"; organization: string; domain: string };
 };
+
+export function isPhishingLink(level: Level, index: number): boolean {
+  const link = level.links[index];
+  return Boolean(link && (link.isPhishing ?? level.isPhishing));
+}
 
 function readClue(clue: { area: string; text?: string; index?: number; note: string }): Clue {
   const { area } = clue;

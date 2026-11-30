@@ -4,7 +4,8 @@ import InactivityDialog from "./components/InactivityDialog";
 import Shell from "./components/Shell";
 import GameScreen from "./components/GameScreen";
 import Results from "./components/Results";
-import { levels } from "./data/levels";
+import { isPhishingLink, levels } from "./data/levels";
+import { LinkActionContext } from "./state/LinkActionContext";
 import { playAnswerSound } from "./lib/answer-sound";
 import { useGame } from "./state/use-game";
 import { useSound } from "./state/use-sound";
@@ -27,6 +28,12 @@ export default function Game() {
 
   function continueGame() {
     send({ type: "CONTINUE" });
+  }
+  function openMessageLink(index: number) {
+    if (!snapshot.matches("playing")) return;
+    if (soundEnabled && isPhishingLink(levels[context.levelOrder[context.levelIndex]], index))
+      void playAnswerSound(false);
+    send({ type: "OPEN_LINK", index });
   }
   function pauseFeedback() {
     send({ type: "PAUSE_FEEDBACK" });
@@ -51,14 +58,16 @@ export default function Game() {
       {isResults ? (
         <Results context={context} onRestart={restartGame} />
       ) : (
-        <GameScreen
-          context={context}
-          isFeedback={snapshot.matches("feedback") || snapshot.matches("reviewing")}
-          isPaused={snapshot.matches("reviewing")}
-          onPause={pauseFeedback}
-          onGuess={guess}
-          onContinue={continueGame}
-        />
+        <LinkActionContext value={openMessageLink}>
+          <GameScreen
+            context={context}
+            isFeedback={snapshot.matches("feedback") || snapshot.matches("reviewing")}
+            isPaused={snapshot.matches("reviewing")}
+            onPause={pauseFeedback}
+            onGuess={guess}
+            onContinue={continueGame}
+          />
+        </LinkActionContext>
       )}
       {inactivity.matches("confirming") && (
         <InactivityDialog

@@ -1,6 +1,6 @@
 import { createActor } from "xstate";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { levels } from "../data/levels";
+import { isPhishingLink, levels } from "../data/levels";
 import { gameMachine } from "./game-machine";
 
 describe("phishing game flow", () => {
@@ -25,6 +25,48 @@ describe("phishing game flow", () => {
   });
 
   afterEach(() => vi.useRealTimers());
+  function startAtLevel(levelIndex: number) {
+    const actor = createActor(gameMachine).start();
+    for (let index = 0; index < levelIndex; index++) {
+      actor.send({ type: "GUESS", isPhishing: levels[index].isPhishing });
+      actor.send({ type: "CONTINUE" });
+    }
+    return actor;
+  }
+
+  it("fails the current round once when any authored phishing link is opened", function phishingLinksFail() {
+    for (const [levelIndex, level] of levels.entries()) {
+      for (const [index] of level.links.entries()) {
+        if (!isPhishingLink(level, index)) continue;
+        const actor = startAtLevel(levelIndex);
+        actor.send({ type: "OPEN_LINK", index });
+        expect(actor.getSnapshot().value).toBe("feedback");
+        expect(actor.getSnapshot().context.answers.at(-1)).toEqual({
+          isPhishing: false,
+          correct: false,
+          openedLink: index,
+        });
+        actor.send({ type: "OPEN_LINK", index });
+        actor.send({ type: "GUESS", isPhishing: true });
+        expect(actor.getSnapshot().context.answers).toHaveLength(levelIndex + 1);
+        actor.stop();
+      }
+    }
+  });
+
+  it("does not grade safe or nonexistent links as phishing", function safeLinksStayNeutral() {
+    for (const [levelIndex, level] of levels.entries()) {
+      const actor = startAtLevel(levelIndex);
+      actor.send({ type: "OPEN_LINK", index: -1 });
+      actor.send({ type: "OPEN_LINK", index: level.links.length });
+      for (const [index] of level.links.entries()) {
+        if (!isPhishingLink(level, index)) actor.send({ type: "OPEN_LINK", index });
+      }
+      expect(actor.getSnapshot().value).toBe("playing");
+      expect(actor.getSnapshot().context.answers).toHaveLength(levelIndex);
+      actor.stop();
+    }
+  });
   it("only accepts decisions during a level and advances after feedback", () => {
     const actor = createActor(gameMachine).start();
 

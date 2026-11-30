@@ -33,6 +33,23 @@ describe("persistent game state", () => {
   });
   afterEach(() => vi.useRealTimers());
 
+  it("preserves a phishing-link failure through reload without adding another answer", function restoresLinkFailure() {
+    const storage = createMemoryStorage();
+    const actor = createPersistentGameActor(storage);
+    actor.send({ type: "OPEN_LINK", index: 0 });
+    actor.send({ type: "PAUSE_FEEDBACK" });
+    actor.stop();
+
+    const restored = createPersistentGameActor(storage);
+    expect(restored.getSnapshot().value).toBe("reviewing");
+    expect(restored.getSnapshot().context.answers).toEqual([
+      { isPhishing: false, correct: false, openedLink: 0 },
+    ]);
+    restored.send({ type: "OPEN_LINK", index: 0 });
+    expect(restored.getSnapshot().context.answers).toHaveLength(1);
+    restored.stop();
+  });
+
   it("restores the current round and answers after actor recreation", () => {
     const storage = createMemoryStorage();
     const actor = createPersistentGameActor(storage);
