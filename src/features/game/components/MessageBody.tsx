@@ -1,6 +1,7 @@
 import type { Clue, Level } from "../data/levels";
 import BrandMark from "./BrandMark";
 import BrowserPrompt from "./BrowserPrompt";
+import DriveShareNotice from "./DriveShareNotice";
 import HighlightedText from "./HighlightedText";
 import MailLink from "./MailLink";
 import OrderSummary from "./OrderSummary";
@@ -12,6 +13,7 @@ export default function MessageBody({ level, clues }: MessageBodyProps) {
   if (level.paymentDetails)
     return <PaymentNotice level={level} details={level.paymentDetails} clues={clues} />;
   const presentation = level.presentation;
+  if (presentation?.kind === "document") return <DriveShareNotice level={level} clues={clues} />;
 
   return (
     <article

@@ -28,7 +28,7 @@ vp preview
 
 Edit `src/features/game/data/levels.json` to add or update scenarios. Each session shuffles the complete set of entries. Each level has a unique `id`, sender details, subject, body paragraphs, links, classification, explanation, and takeaway. The TypeScript model in `levels.ts` documents all fields.
 
-Use `{{link:0}}`, `{{link:1}}`, etc. for inline link previews. Links are inspection buttons and never navigate to the simulated destination. Optional `presentation`, `clues`, `orderDetails`, `paymentDetails`, and `browserPrompt` fields enable richer examples.
+Use `{{link:0}}`, `{{link:1}}`, etc. for inline link previews. Links are inspection buttons and never navigate to the simulated destination. Scenarios use plausible domains rather than reserved testing suffixes; clues depend on the full hostname and requested action. Optional `presentation`, `clues`, `orderDetails`, `paymentDetails`, and `browserPrompt` fields enable richer examples.
 
 The state machine controls playing → feedback → results. Feedback advances after five seconds or when the player chooses Continue. Keep reading pauses the countdown, including across reloads. Saved feedback resumes its remaining delay after a reload; invalid or incompatible saved state starts a new game.
 

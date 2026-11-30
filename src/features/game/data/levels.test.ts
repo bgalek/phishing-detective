@@ -46,28 +46,20 @@ describe("level data", function () {
     }
   });
 
-  it("uses simulated lookalike domains and removes example domains", () => {
+  it("uses plausible domains without reserved placeholder suffixes", function realisticDomains() {
     for (const level of levels) {
-      expect(level.senderEmail).not.toContain(".example");
-      expect(level.body.join(" ")).not.toContain(".example");
-      for (const link of level.links) expect(link.url).not.toContain(".example");
-
-      if (!level.isPhishing) continue;
-      if (level.id === "paypal-payment-notice") {
-        expect(level.senderEmail).toBe("service@pay-pal.com");
-        expect(level.links[0].url).toBe("https://pay-pal.com/activity");
-        continue;
-      }
-      expect(level.senderEmail.split("@").at(-1)).toMatch(/\.test$/);
+      expect(JSON.stringify(level)).not.toMatch(/\.(test|example|invalid|localhost)\b/);
+      expect(level.senderEmail).toMatch(/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i);
       for (const link of level.links) {
-        if (level.id === "oauth-consent") {
-          const url = new URL(link.url);
-          expect(url.hostname).toBe("login.microsoftonline.com");
-          expect(new URL(url.searchParams.get("redirect_uri")!).hostname).toMatch(/\.test$/);
-          expect(url.searchParams.get("scope")).toContain(
-            "Mail.Read Files.Read.All offline_access",
-          );
-        } else expect(new URL(link.url).hostname).toMatch(/\.test$/);
+        expect(new URL(link.url).protocol).toBe("https:");
+      }
+      if (level.id === "oauth-consent") {
+        const url = new URL(level.links[0].url);
+        expect(url.hostname).toBe("login.microsoftonline.com");
+        expect(new URL(url.searchParams.get("redirect_uri")!).hostname).toBe(
+          level.senderEmail.split("@")[1],
+        );
+        expect(url.searchParams.get("scope")).toContain("Mail.Read Files.Read.All offline_access");
       }
     }
   });

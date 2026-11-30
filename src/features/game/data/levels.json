@@ -45,7 +45,7 @@
     "id": "team-invite",
     "difficulty": "Warm-up",
     "sender": "Maya Chen",
-    "senderEmail": "maya.chen@northstar.test",
+    "senderEmail": "maya.chen@northstar.io",
     "subject": "Product check-in: decisions and next steps",
     "receivedAt": "Today, 8:42 AM",
     "body": [
@@ -62,11 +62,11 @@
       }
     ],
     "isPhishing": false,
-    "explanation": "The sender uses northstar.test, the signature identifies a Northstar teammate, and the document link stays on drive.google.com. The request is a routine document edit without extra payments or account verification. Verify unfamiliar requests separately; a familiar name alone is not proof.",
+    "explanation": "The sender uses northstar.io, the signature identifies a Northstar teammate, and the document link stays on drive.google.com. The request is a routine document edit without extra payments or account verification. Verify unfamiliar requests separately; a familiar name alone is not proof.",
     "takeawayTitle": "Legitimate messages can have links too",
     "signals": [
       "The sender domain and company signature are consistent.",
-      "The sender uses northstar.test and the destination is drive.google.com.",
+      "The sender uses northstar.io and the destination is drive.google.com.",
       "The request fits the work discussed in your meeting."
     ]
   },
@@ -74,27 +74,26 @@
     "id": "shared-file",
     "difficulty": "Read closely",
     "sender": "Google Drive",
-    "senderEmail": "drive-shares@documents-share.test",
+    "senderEmail": "drive-shares@documents-sharehub.com",
     "subject": "People Operations shared “Q4 compensation review”",
     "receivedAt": "Yesterday, 4:18 PM",
     "body": [
-      "A confidential document has been shared with you.",
-      "For privacy, this invitation will expire in 30 minutes. Sign in with your work account to view the updated salary bands.",
-      "{{link:0}}",
-      "This invitation is intended for the recipient of this email only."
+      "People Operations (people.operations@northstar.io) has invited you to view the following spreadsheet:",
+      "Please review the updated salary bands before our planning meeting. For privacy, this invitation will expire in 30 minutes. Sign in with your work account to open the file.",
+      "{{link:0}}"
     ],
-    "signature": "Google Drive sharing notification",
+    "signature": "Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA",
     "links": [
       {
-        "label": "Open spreadsheet",
-        "url": "https://drive.google.com.documents-share.test/open/compensation-q4"
+        "label": "Open",
+        "url": "https://drive.google.com.documents-sharehub.com/open/compensation-q4"
       }
     ],
     "clues": [
       {
         "area": "sender",
-        "note": "This is documents-share.test, not a Google notification address.",
-        "text": "drive-shares@documents-share.test"
+        "note": "This is documents-sharehub.com, not a Google notification address.",
+        "text": "drive-shares@documents-sharehub.com"
       },
       {
         "area": "body",
@@ -103,40 +102,30 @@
       },
       {
         "area": "link",
-        "note": "The hostname ends in documents-share.test; drive.google.com is only a prefix.",
+        "note": "The hostname ends in documents-sharehub.com; drive.google.com is only a prefix.",
         "index": 0
       }
     ],
     "isPhishing": true,
-    "explanation": "The shared-file design and sensitive document title create curiosity. Inspect the full hostname: drive.google.com.documents-share.test belongs to documents-share.test, not Google. Open Drive through a known route and check Shared with me instead.",
+    "explanation": "The shared-file design and sensitive document title create curiosity. Inspect the full hostname: drive.google.com.documents-sharehub.com belongs to documents-sharehub.com, not Google. Open Drive through a known route and check Shared with me instead.",
     "takeawayTitle": "Unexpected files deserve a second look",
     "signals": [
       "The document is unexpected and creates curiosity about salary information.",
-      "Both the notification address and the link belong to documents-share.test.",
+      "Both the notification address and the link belong to documents-sharehub.com.",
       "Google’s name at the start of a hostname does not make it a Google site."
     ],
     "presentation": {
       "kind": "document",
       "brand": "Google Drive",
-      "heading": "Q4 compensation review",
-      "detail": "People Operations invited you to view a document.",
-      "facts": [
-        {
-          "label": "Access",
-          "value": "Restricted · Employees only"
-        },
-        {
-          "label": "File type",
-          "value": "Spreadsheet"
-        }
-      ]
+      "heading": "People Operations shared a spreadsheet",
+      "detail": "Q4 compensation review"
     }
   },
   {
     "id": "delivery-fee",
     "difficulty": "Read closely",
     "sender": "Parcel Delivery",
-    "senderEmail": "delivery@parcel-status.test",
+    "senderEmail": "delivery@parcel-status.net",
     "subject": "Action needed for delivery PD-482716",
     "receivedAt": "Today, 10:18 AM",
     "body": [
@@ -150,7 +139,7 @@
     "links": [
       {
         "label": "Arrange redelivery",
-        "url": "https://parcel-redelivery.test/track/PD-482716"
+        "url": "https://q8r4-parcel.top/track/PD-482716"
       }
     ],
     "clues": [
@@ -242,7 +231,7 @@
     "id": "voice-message",
     "difficulty": "Close inspection",
     "sender": "Northstar Voice",
-    "senderEmail": "voicemail@northstar-it.test",
+    "senderEmail": "voicemail@northstar-it.com",
     "subject": "New voicemail from +44 20 7946 0281",
     "receivedAt": "Monday, 2:37 PM",
     "body": [
@@ -254,14 +243,14 @@
     "links": [
       {
         "label": "Listen to voicemail · 00:38",
-        "url": "https://voice.northstar.test.session-login.test/recording/8021"
+        "url": "https://voice.northstar.io.account-session.net/recording/8021"
       }
     ],
     "clues": [
       {
         "area": "sender",
-        "note": "northstar-it.test is a different domain from northstar.test.",
-        "text": "voicemail@northstar-it.test"
+        "note": "northstar-it.com is a different domain from northstar.io.",
+        "text": "voicemail@northstar-it.com"
       },
       {
         "area": "body",
@@ -270,16 +259,16 @@
       },
       {
         "area": "link",
-        "note": "The actual destination is session-login.test, despite the company name at the start.",
+        "note": "The actual destination is account-session.net, despite the company name at the start.",
         "index": 0
       }
     ],
     "isPhishing": true,
-    "explanation": "The missed-call details make the notification plausible. However, voice.northstar.test.session-login.test is under session-login.test, not northstar.test. The unrelated sender domain and threat of disabling voicemail add reasons to verify through your normal workspace.",
+    "explanation": "The missed-call details make the notification plausible. However, voice.northstar.io.account-session.net is under account-session.net, not northstar.io. The unrelated sender domain and threat of disabling voicemail add reasons to verify through your normal workspace.",
     "takeawayTitle": "Read a URL from right to left",
     "signals": [
-      "The sender’s domain is northstar-it.test rather than northstar.test.",
-      "The destination’s registered domain is session-login.test.",
+      "The sender’s domain is northstar-it.com rather than northstar.io.",
+      "The destination’s registered domain is account-session.net.",
       "The access threat is unrelated to simply listening to a voicemail."
     ],
     "presentation": {
@@ -303,7 +292,7 @@
     "id": "unexpected-sign-in-approvals",
     "difficulty": "Close inspection",
     "sender": "Northstar IT Support",
-    "senderEmail": "support@northstar-auth.test",
+    "senderEmail": "support@northstar-auth.net",
     "subject": "Ticket IT-2048: authentication prompts",
     "receivedAt": "Today, 10:27 AM",
     "body": [
@@ -317,8 +306,8 @@
     "clues": [
       {
         "area": "sender",
-        "note": "The support address uses northstar-auth.test, not your company’s domain.",
-        "text": "support@northstar-auth.test"
+        "note": "The support address uses northstar-auth.net, not your company’s domain.",
+        "text": "support@northstar-auth.net"
       },
       {
         "area": "body",
@@ -337,7 +326,7 @@
     "signals": [
       "You did not initiate the sign-in requests.",
       "The email asks you to approve a request and share an authentication number.",
-      "The support domain does not match northstar.test."
+      "The support domain does not match northstar.io."
     ],
     "presentation": {
       "kind": "security",
@@ -350,7 +339,7 @@
     "id": "meeting-update",
     "difficulty": "Close inspection",
     "sender": "Jordan Lee",
-    "senderEmail": "jordan.lee@northstar.test",
+    "senderEmail": "jordan.lee@northstar.io",
     "subject": "Updated location: planning session tomorrow",
     "receivedAt": "Monday, 10:11 AM",
     "body": [
@@ -371,7 +360,7 @@
     "takeawayTitle": "Use context along with technical clues",
     "signals": [
       "The sender address and Northstar signature agree.",
-      "The sender uses northstar.test and the link goes to calendar.google.com.",
+      "The sender uses northstar.io and the link goes to calendar.google.com.",
       "Only the meeting location has changed."
     ],
     "presentation": {
@@ -479,7 +468,7 @@
     "id": "fake-recruiter-equipment-fee",
     "difficulty": "Expert",
     "sender": "Elena Morris · Northstar Careers",
-    "senderEmail": "elena.morris@northstar-careers.test",
+    "senderEmail": "elena.morris@northstar-careers.com",
     "subject": "Your offer: remote operations assistant",
     "receivedAt": "Today, 10:36 AM",
     "body": [
@@ -493,14 +482,14 @@
     "links": [
       {
         "label": "Accept offer and reserve equipment",
-        "url": "https://northstar-careers.test/onboarding/NS-1042"
+        "url": "https://northstar-careers.com/onboarding/NS-1042"
       }
     ],
     "clues": [
       {
         "area": "sender",
         "note": "A company name inside a careers domain does not establish who owns it.",
-        "text": "elena.morris@northstar-careers.test"
+        "text": "elena.morris@northstar-careers.com"
       },
       {
         "area": "body",
@@ -519,7 +508,7 @@
       }
     ],
     "isPhishing": true,
-    "explanation": "The offer borrows an employer’s identity but moves onboarding to northstar-careers.test and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the careers page you originally used.",
+    "explanation": "The offer borrows an employer’s identity but moves onboarding to northstar-careers.com and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the careers page you originally used.",
     "takeawayTitle": "Never pay to get a job",
     "signals": [
       "The offer comes from a different domain than the application site.",
@@ -547,7 +536,7 @@
     "id": "workshop-schedule",
     "difficulty": "Expert",
     "sender": "Northstar Workshop Team",
-    "senderEmail": "events@northstar.test",
+    "senderEmail": "events@northstar.io",
     "subject": "Room change for tomorrow’s design workshop",
     "receivedAt": "Monday, 9:31 AM",
     "body": [
@@ -561,7 +550,7 @@
     "links": [
       {
         "label": "Confirm place and view room map",
-        "url": "https://northstar-event-access.test/schedule/WS-7316"
+        "url": "https://northstar-event-access.co/schedule/WS-7316"
       }
     ],
     "clues": [
@@ -572,15 +561,15 @@
       },
       {
         "area": "link",
-        "note": "northstar-event-access.test is separate from northstar.test.",
+        "note": "northstar-event-access.co is separate from northstar.io.",
         "index": 0
       }
     ],
     "isPhishing": true,
-    "explanation": "Even a familiar sender can be spoofed or compromised. A room update now requires work credentials at northstar-event-access.test, a separate domain rather than a subdomain of northstar.test. Check the event through a known company route or contact the organizer separately.",
+    "explanation": "Even a familiar sender can be spoofed or compromised. A room update now requires work credentials at northstar-event-access.co, a separate domain rather than a subdomain of northstar.io. Check the event through a known company route or contact the organizer separately.",
     "takeawayTitle": "A familiar sender can hide a new destination",
     "signals": [
-      "The destination is northstar-event-access.test, not a subdomain of northstar.test.",
+      "The destination is northstar-event-access.co, not a subdomain of northstar.io.",
       "A public room update unexpectedly requires work credentials.",
       "The existing registration is used as a pretext for an urgent confirmation."
     ],
@@ -605,7 +594,7 @@
     "id": "unexpected-project-notes",
     "difficulty": "Expert",
     "sender": "Maya Chen",
-    "senderEmail": "maya.chen@northstar.test",
+    "senderEmail": "maya.chen@northstar.io",
     "subject": "Quick favor before tomorrow’s review",
     "receivedAt": "Monday, 10:02 AM",
     "body": [
@@ -618,7 +607,7 @@
     "links": [
       {
         "label": "Q4 review — working notes",
-        "url": "https://northstar-review-files.test/share/q4-review"
+        "url": "https://northstar-review-files.com/share/q4-review"
       }
     ],
     "clues": [
@@ -646,7 +635,7 @@
     "id": "supplier-account-change",
     "difficulty": "Expert",
     "sender": "Avery Collins · Ridgeway Supply",
-    "senderEmail": "avery@ridgeway-supplies.test",
+    "senderEmail": "avery@ridgeway-supplies.com",
     "subject": "Re: Invoice RW-2026-184 — updated remittance details",
     "receivedAt": "Monday, 10:18 AM",
     "body": [
@@ -659,14 +648,14 @@
     "links": [
       {
         "label": "View revised payment instructions",
-        "url": "https://ridgeway-invoice-updates.test/RW-2026-184"
+        "url": "https://ridgeway-invoice-updates.net/RW-2026-184"
       }
     ],
     "clues": [
       {
         "area": "sender",
         "note": "Verify this address against your existing supplier records before changing payments.",
-        "text": "avery@ridgeway-supplies.test"
+        "text": "avery@ridgeway-supplies.com"
       },
       {
         "area": "body",
@@ -708,7 +697,7 @@
     "id": "oauth-consent",
     "difficulty": "Expert",
     "sender": "Workspace PDF Tools",
-    "senderEmail": "connect@workspace-pdf-tools.test",
+    "senderEmail": "connect@workspace-pdf.app",
     "subject": "Your shared PDF is ready — connect to view",
     "receivedAt": "Today, 11:02 AM",
     "body": [
@@ -720,7 +709,7 @@
     "links": [
       {
         "label": "Connect Microsoft account",
-        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00000000-0000-4000-8000-000000000000&redirect_uri=https%3A%2F%2Fworkspace-pdf-tools.test%2Fcallback&response_type=code&scope=Mail.Read%20Files.Read.All%20offline_access"
+        "url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=00000000-0000-4000-8000-000000000000&redirect_uri=https%3A%2F%2Fworkspace-pdf.app%2Fcallback&response_type=code&scope=Mail.Read%20Files.Read.All%20offline_access"
       }
     ],
     "isPhishing": true,
@@ -772,7 +761,7 @@
     "id": "game-control-impersonation",
     "difficulty": "Expert",
     "sender": "Phishing Detective · Session support",
-    "senderEmail": "session@detective-progress.test",
+    "senderEmail": "session@phishing-detective.support",
     "subject": "Your session needs to reconnect",
     "receivedAt": "Today, 11:04 AM",
     "body": [
@@ -784,11 +773,11 @@
     "links": [
       {
         "label": "Continue →",
-        "url": "https://detective-progress.test/session/verify"
+        "url": "https://phishing-detective.support/session/verify"
       }
     ],
     "isPhishing": true,
-    "explanation": "This email impersonates the game itself. Its green Continue button is part of the message, not a real game control. It leads to detective-progress.test and asks for work credentials to recover a score. The game does not need your work account. Check where a control sits and inspect its destination before trusting familiar styling.",
+    "explanation": "This email impersonates the game itself. Its green Continue button is part of the message, not a real game control. It leads to phishing-detective.support and asks for work credentials to recover a score. The game does not need your work account. Check where a control sits and inspect its destination before trusting familiar styling.",
     "takeawayTitle": "Message content can imitate the app around it",
     "signals": [
       "The supposed game control is inside the email body.",
@@ -828,7 +817,7 @@
     "id": "embedded-sign-in-window",
     "difficulty": "Expert",
     "sender": "Northstar Workspace",
-    "senderEmail": "workspace-alert@northstar.test",
+    "senderEmail": "workspace-alert@northstar.io",
     "subject": "Q4 project briefing is ready to review",
     "receivedAt": "Monday, 10:42 AM",
     "body": [
@@ -840,7 +829,7 @@
     "links": [
       {
         "label": "Open shared file",
-        "url": "https://files.northstar.test/shared/briefing"
+        "url": "https://files.northstar.io/shared/briefing"
       }
     ],
     "browserPrompt": true,

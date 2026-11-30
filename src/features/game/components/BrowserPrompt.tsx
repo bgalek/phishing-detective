@@ -18,7 +18,7 @@ export default function BrowserPrompt({ clues }: BrowserPromptProps) {
             <i />
             <i />
           </span>
-          <span className="mock-address">northstar.test</span>
+          <span className="mock-address">northstar.io</span>
           <span className="mock-window-menu">•••</span>
         </div>
         <div className="mock-sign-in">
