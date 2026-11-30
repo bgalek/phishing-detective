@@ -7,6 +7,7 @@ type InspectionButtonProps = {
   className?: string;
   destination?: string;
   onActivate?: () => void;
+  revealContent?: boolean;
 };
 
 // Explicit hover/focus handling also supports iPad Safari without interestfor polyfills.
@@ -17,6 +18,7 @@ export default function InspectionButton({
   className = "",
   destination,
   onActivate,
+  revealContent = false,
 }: InspectionButtonProps) {
   const [isInspected, setIsInspected] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -25,6 +27,7 @@ export default function InspectionButton({
   const hovered = useRef(false);
   const pinned = useRef(false);
   const destinationId = useId();
+  const isVisible = revealContent || isInspected;
 
   function cancelClose() {
     clearTimeout(closeTimer.current);
@@ -81,7 +84,7 @@ export default function InspectionButton({
 
   useEffect(
     function synchronizeTooltip() {
-      if (!isInspected) return;
+      if (!isInspected || revealContent) return;
       function escape(event: globalThis.KeyboardEvent) {
         if (event.key === "Escape") dismiss();
       }
@@ -111,19 +114,19 @@ export default function InspectionButton({
         window.removeEventListener("resize", dismiss);
       };
     },
-    [isInspected],
+    [isInspected, revealContent],
   );
 
   return (
-    <span className="mail-link-container">
+    <span className={`mail-link-container ${revealContent ? "is-revealed" : ""}`}>
       <button
         ref={trigger}
         className={className}
         type="button"
         data-destination={destination}
-        aria-expanded={onActivate ? undefined : isInspected}
-        aria-controls={!onActivate && isInspected ? destinationId : undefined}
-        aria-describedby={onActivate && isInspected ? destinationId : undefined}
+        aria-expanded={onActivate ? undefined : isVisible}
+        aria-controls={!onActivate && isVisible ? destinationId : undefined}
+        aria-describedby={onActivate && isVisible ? destinationId : undefined}
         aria-label={label}
         onPointerEnter={enter}
         onPointerLeave={scheduleClose}
@@ -133,13 +136,13 @@ export default function InspectionButton({
       >
         {children}
       </button>
-      {isInspected && (
+      {isVisible && (
         <span
-          ref={positionTooltip}
+          ref={revealContent ? undefined : positionTooltip}
           id={destinationId}
-          role="tooltip"
-          popover="manual"
-          className="link-inspection"
+          role={revealContent ? undefined : "tooltip"}
+          popover={revealContent ? undefined : "manual"}
+          className={`link-inspection ${revealContent ? "link-inspection-revealed" : ""}`}
           onPointerEnter={enter}
           onPointerLeave={scheduleClose}
         >

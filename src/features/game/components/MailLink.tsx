@@ -21,6 +21,7 @@ export default function MailLink({ level, index, clues, className = "" }: MailLi
       destination={link.url}
       label={link.label}
       onActivate={activate}
+      revealContent={level.isPhishing && clues.length > 0}
       content={
         <>
           <span>{link.url}</span>

@@ -515,6 +515,21 @@ a:focus-visible,
   display: block;
   margin-block-start: 6px;
 }
+.mail-link-container.is-revealed {
+  inline-size: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.link-inspection-revealed {
+  position: static;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: none;
+  overflow: visible;
+  border-color: #e8d3a0;
+  background: #fff9e9;
+  box-shadow: none;
+}
 .clue-highlight {
   padding: 1px 3px;
   border-radius: 3px;
