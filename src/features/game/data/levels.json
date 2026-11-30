@@ -45,7 +45,7 @@
     "id": "team-invite",
     "difficulty": "Warm-up",
     "sender": "Maya Chen",
-    "senderEmail": "maya.chen@northstar.io",
+    "senderEmail": "maya.chen@ananasy.it",
     "subject": "Product check-in: decisions and next steps",
     "receivedAt": "Today, 8:42 AM",
     "body": [
@@ -54,19 +54,19 @@
       "{{link:0}}",
       "Could you add the API dependency we discussed before Thursday’s review? Thanks again for spotting it."
     ],
-    "signature": "Maya Chen\nProduct · Northstar",
+    "signature": "Maya Chen\nProduct · ananasy.it",
     "links": [
       {
         "label": "Product check-in notes",
-        "url": "https://drive.google.com/file/d/northstar-product-check-in/view"
+        "url": "https://drive.google.com/file/d/ananasy-product-check-in/view"
       }
     ],
     "isPhishing": false,
-    "explanation": "The sender uses northstar.io, the signature identifies a Northstar teammate, and the document link stays on drive.google.com. The request is a routine document edit without extra payments or account verification. Verify unfamiliar requests separately; a familiar name alone is not proof.",
+    "explanation": "The sender uses ananasy.it, the signature identifies an ananasy.it teammate, and the document link stays on drive.google.com. The request is a routine document edit without extra payments or account verification. Verify unfamiliar requests separately; a familiar name alone is not proof.",
     "takeawayTitle": "Legitimate messages can have links too",
     "signals": [
       "The sender domain and company signature are consistent.",
-      "The sender uses northstar.io and the destination is drive.google.com.",
+      "The sender uses ananasy.it and the destination is drive.google.com.",
       "The request fits the work discussed in your meeting."
     ]
   },
@@ -78,7 +78,7 @@
     "subject": "People Operations shared “Q4 compensation review”",
     "receivedAt": "Yesterday, 4:18 PM",
     "body": [
-      "People Operations (people.operations@northstar.io) has invited you to view the following spreadsheet:",
+      "People Operations (people.operations@ananasy.it) has invited you to view the following spreadsheet:",
       "Please review the updated salary bands before our planning meeting. For privacy, this invitation will expire in 30 minutes. Sign in with your work account to open the file.",
       "{{link:0}}"
     ],
@@ -292,7 +292,7 @@
     "id": "unexpected-sign-in-approvals",
     "difficulty": "Close inspection",
     "sender": "Morgan Ellis (Jira)",
-    "senderEmail": "jira@northstar-atlassian.com",
+    "senderEmail": "jira@ananasy-atlassian.com",
     "subject": "[Jira] IT-2048 Morgan Ellis commented: Repeated authentication prompts",
     "receivedAt": "Today, 10:27 AM",
     "body": [
@@ -302,18 +302,18 @@
       "Please complete this step within ten minutes so we can close your ticket.",
       "{{link:0}}"
     ],
-    "signature": "Jira Service Management\nNorthstar IT Service Desk\nThis message was sent by Jira Service Management.",
+    "signature": "Jira Service Management\nananasy.it IT Service Desk\nThis message was sent by Jira Service Management.",
     "links": [
       {
         "label": "View request",
-        "url": "https://northstar.atlassian.net.support-desk.co/servicedesk/customer/portal/1/IT-2048"
+        "url": "https://ananasy.atlassian.net.support-desk.co/servicedesk/customer/portal/1/IT-2048"
       }
     ],
     "clues": [
       {
         "area": "sender",
-        "note": "northstar-atlassian.com is a separate domain, not an Atlassian notification domain. A familiar issue-tracker layout does not authenticate a sender.",
-        "text": "jira@northstar-atlassian.com"
+        "note": "ananasy-atlassian.com is a separate domain, not an Atlassian notification domain. A familiar issue-tracker layout does not authenticate a sender.",
+        "text": "jira@ananasy-atlassian.com"
       },
       {
         "area": "body",
@@ -328,7 +328,7 @@
       {
         "area": "link",
         "index": 0,
-        "note": "The destination belongs to support-desk.co. The northstar.atlassian.net prefix is only a subdomain controlled by that site."
+        "note": "The destination belongs to support-desk.co. The ananasy.atlassian.net prefix is only a subdomain controlled by that site."
       }
     ],
     "isPhishing": true,
@@ -343,7 +343,7 @@
       "kind": "support",
       "brand": "Jira",
       "heading": "IT-2048 Repeated authentication prompts",
-      "detail": "Northstar IT Service Desk / Request activity",
+      "detail": "ananasy.it IT Service Desk / Request activity",
       "facts": [
         {
           "label": "Status",
@@ -360,7 +360,7 @@
     "id": "meeting-update",
     "difficulty": "Close inspection",
     "sender": "Jordan Lee",
-    "senderEmail": "jordan.lee@northstar.io",
+    "senderEmail": "jordan.lee@ananasy.it",
     "subject": "Updated location: planning session tomorrow",
     "receivedAt": "Monday, 10:11 AM",
     "body": [
@@ -369,19 +369,19 @@
       "{{link:0}}",
       "See you in the morning."
     ],
-    "signature": "Jordan Lee\nOperations · Northstar",
+    "signature": "Jordan Lee\nOperations · ananasy.it",
     "links": [
       {
         "label": "View on Google Calendar",
-        "url": "https://calendar.google.com/calendar/u/0/r/eventedit/northstar-planning"
+        "url": "https://calendar.google.com/calendar/u/0/r/eventedit/ananasy-planning"
       }
     ],
     "isPhishing": false,
-    "explanation": "The sender address and Northstar signature agree, and the link stays on calendar.google.com. This is a routine location update without a payment, account-verification form, or sign-in approval. Check the existing calendar event if the meeting is unfamiliar.",
+    "explanation": "The sender address and ananasy.it signature agree, and the link stays on calendar.google.com. This is a routine location update without a payment, account-verification form, or sign-in approval. Check the existing calendar event if the meeting is unfamiliar.",
     "takeawayTitle": "Use context along with technical clues",
     "signals": [
-      "The sender address and Northstar signature agree.",
-      "The sender uses northstar.io and the link goes to calendar.google.com.",
+      "The sender address and ananasy.it signature agree.",
+      "The sender uses ananasy.it and the link goes to calendar.google.com.",
       "Only the meeting location has changed."
     ],
     "presentation": {
@@ -538,8 +538,8 @@
   {
     "id": "fake-recruiter-equipment-fee",
     "difficulty": "Expert",
-    "sender": "Elena Morris · Northstar Careers",
-    "senderEmail": "elena.morris@northstar-careers.com",
+    "sender": "Elena Morris · ananasy.it Careers",
+    "senderEmail": "elena.morris@ananasy-careers.com",
     "subject": "Your offer: remote operations assistant",
     "receivedAt": "Today, 10:36 AM",
     "body": [
@@ -549,18 +549,18 @@
       "{{link:0}}",
       "Once the payment is complete, reply with your bank details so payroll can finish your starter record."
     ],
-    "signature": "Elena Morris\nTalent Acquisition · Northstar Careers",
+    "signature": "Elena Morris\nTalent Acquisition · ananasy.it Careers",
     "links": [
       {
         "label": "Accept offer and reserve equipment",
-        "url": "https://northstar-careers.com/onboarding/NS-1042"
+        "url": "https://ananasy-careers.com/onboarding/AN-1042"
       }
     ],
     "clues": [
       {
         "area": "sender",
         "note": "A company name inside a careers domain does not establish who owns it.",
-        "text": "elena.morris@northstar-careers.com"
+        "text": "elena.morris@ananasy-careers.com"
       },
       {
         "area": "body",
@@ -579,7 +579,7 @@
       }
     ],
     "isPhishing": true,
-    "explanation": "The email copies a Workday candidate notification but sends you to northstar-careers.com and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the employer’s careers page or an established recruiter contact.",
+    "explanation": "The email copies a Workday candidate notification but sends you to ananasy-careers.com and asks you to pay to receive work equipment. The combination of an upfront payment, a deadline, and a request for banking details is unsafe. Verify the offer through the employer’s careers page or an established recruiter contact.",
     "takeawayTitle": "Never pay to get a job",
     "signals": [
       "The offer comes from a different domain than the application site.",
@@ -590,7 +590,7 @@
       "kind": "recruitment",
       "brand": "workday",
       "heading": "Your offer is ready to review",
-      "detail": "Northstar · Candidate home",
+      "detail": "ananasy.it · Candidate home",
       "facts": [
         {
           "label": "Position",
@@ -598,7 +598,7 @@
         },
         {
           "label": "Offer reference",
-          "value": "NS-1042"
+          "value": "AN-1042"
         },
         {
           "label": "Proposed start",
@@ -625,11 +625,11 @@
       "{{link:0}}",
       "Please confirm by 6 PM so we can finalize the attendee list."
     ],
-    "signature": "Slack Technologies, LLC, a Salesforce company\nNotification for the Northstar workspace.",
+    "signature": "Slack Technologies, LLC, a Salesforce company\nNotification for the ananasy.it workspace.",
     "links": [
       {
         "label": "View message in Slack",
-        "url": "https://northstar.slack.com.event-access.co/archives/design-workshop"
+        "url": "https://ananasy.slack.com.event-access.co/archives/design-workshop"
       }
     ],
     "clues": [
@@ -648,7 +648,7 @@
     "explanation": "The email copies a Slack notification and a familiar workshop conversation. Its button leads to event-access.co, not slack.com, then asks for work credentials. Open your existing Slack app and check the channel there rather than signing in through this message.",
     "takeawayTitle": "A familiar sender can hide a new destination",
     "signals": [
-      "The destination is event-access.co, with northstar.slack.com added as a misleading prefix.",
+      "The destination is event-access.co, with ananasy.slack.com added as a misleading prefix.",
       "A public room update unexpectedly requires work credentials.",
       "The existing registration is used as a pretext for an urgent confirmation."
     ],
@@ -656,11 +656,11 @@
       "kind": "chat",
       "brand": "Slack",
       "heading": "New message in #design-workshop",
-      "detail": "Northstar workspace",
+      "detail": "ananasy.it workspace",
       "facts": [
         {
           "label": "From",
-          "value": "Northstar Workshop Team"
+          "value": "ananasy.it Workshop Team"
         },
         {
           "label": "Channel",
@@ -673,7 +673,7 @@
     "id": "unexpected-project-notes",
     "difficulty": "Expert",
     "sender": "Maya Chen",
-    "senderEmail": "maya.chen@northstar.io",
+    "senderEmail": "maya.chen@ananasy.it",
     "subject": "Quick favor before tomorrow’s review",
     "receivedAt": "Monday, 10:02 AM",
     "body": [
@@ -686,7 +686,7 @@
     "links": [
       {
         "label": "Q4 review — working notes",
-        "url": "https://northstar-review-files.com/share/q4-review"
+        "url": "https://ananasy-review-files.com/share/q4-review"
       }
     ],
     "clues": [
@@ -882,7 +882,7 @@
     "id": "embedded-sign-in-window",
     "difficulty": "Expert",
     "sender": "Salesforce",
-    "senderEmail": "reports@northstar.io",
+    "senderEmail": "reports@ananasy.it",
     "subject": "Q4 pipeline briefing was shared with you",
     "receivedAt": "Monday, 10:42 AM",
     "body": [
@@ -890,11 +890,11 @@
       "{{link:0}}",
       "To open the report, use the Salesforce sign-in window below. Your report will open as soon as your session is confirmed."
     ],
-    "signature": "Salesforce\nReport notifications for Northstar",
+    "signature": "Salesforce\nReport notifications for ananasy.it",
     "links": [
       {
         "label": "Open shared report",
-        "url": "https://northstar.my.salesforce.com/lightning/r/Report/00O8A000002X9bU/view",
+        "url": "https://ananasy.my.salesforce.com/lightning/r/Report/00O8A000002X9bU/view",
         "isPhishing": false
       },
       {
@@ -931,7 +931,7 @@
       "kind": "workspace",
       "brand": "Salesforce",
       "heading": "Q4 pipeline briefing",
-      "detail": "Report shared by Northstar Sales Operations"
+      "detail": "Report shared by ananasy.it Sales Operations"
     }
   }
 ]
